@@ -865,8 +865,8 @@
             <div class="ai-dropzone-content">
               <div class="ai-dropzone-icon">📷</div>
               <div class="ai-dropzone-text">
-                <strong>點擊拍照／選擇圖片，或將病歷與相關資料拖曳至此</strong>
-                <span>支援 JPG、PNG、WebP、PDF；可單獨傳檔，亦可同時「上傳檔案＋文字描述」一起產出內容</span>
+                <strong>點擊拍照／選擇圖片、拖曳檔案，或直接 Ctrl+V 貼上圖片</strong>
+                <span>支援 JPG、PNG、WebP、PDF；高畫質照片會自動壓縮，亦可同時「上傳／貼上圖片＋文字描述」一起分析</span>
               </div>
             </div>
           </div>
@@ -2026,7 +2026,7 @@
     aiLightboxCloseBtn?.addEventListener('click', closeLightbox);
     aiLightboxDialog?.addEventListener('click', e => { if (e.target === aiLightboxDialog) closeLightbox(); });
 
-    // File Drop & Select
+    // File Drop, Select & Clipboard Paste
     aiDropzone?.addEventListener('click', () => aiFileInput.click());
     aiDropzone?.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); aiFileInput.click(); } });
     aiDropzone?.addEventListener('dragover', e => {
@@ -2044,6 +2044,7 @@
     aiFileInput?.addEventListener('change', e => {
       if (e.target.files?.length) {
         handleSelectedFiles(e.target.files);
+        e.target.value = '';
       }
     });
 
@@ -2056,29 +2057,133 @@
       });
     }
 
+    function inferAiMimeType(file) {
+      if (file?.type) return file.type;
+      const name = String(file?.name || '').toLowerCase();
+      if (name.endsWith('.pdf')) return 'application/pdf';
+      if (name.endsWith('.png')) return 'image/png';
+      if (name.endsWith('.webp')) return 'image/webp';
+      if (name.endsWith('.gif')) return 'image/gif';
+      return 'image/jpeg';
+    }
+
+    // 針對手機拍照或高畫質截圖做等比例智慧壓縮，維持病歷小字清晰並避免超過 Gemini 請求大小上限
+    async function prepareAiFileItem(file, fallbackIndex = 1) {
+      const mimeType = inferAiMimeType(file);
+      const rawName = (file?.name && file.name.trim()) ? file.name : `pasted-image-${Date.now()}-${fallbackIndex}.jpg`;
+      const rawDataUrl = await fileToDataUrl(file);
+      let finalDataUrl = String(rawDataUrl);
+      let finalMimeType = mimeType;
+
+      const shouldOptimizeImage =
+        mimeType.startsWith('image/') &&
+        mimeType !== 'image/gif' &&
+        (file.size > 1.2 * 1024 * 1024 || mimeType === 'image/png');
+
+      if (shouldOptimizeImage) {
+        try {
+          const img = await new Promise((resolve, reject) => {
+            const image = new Image();
+            image.onload = () => resolve(image);
+            image.onerror = reject;
+            image.src = finalDataUrl;
+          });
+          const maxSide = 1800;
+          const scale = Math.min(1, maxSide / Math.max(img.naturalWidth || img.width || 1, img.naturalHeight || img.height || 1));
+          const targetW = Math.max(1, Math.round((img.naturalWidth || img.width) * scale));
+          const targetH = Math.max(1, Math.round((img.naturalHeight || img.height) * scale));
+
+          if (scale < 1 || file.size > 1.2 * 1024 * 1024) {
+            const canvas = document.createElement('canvas');
+            canvas.width = targetW;
+            canvas.height = targetH;
+            const ctx = canvas.getContext('2d');
+            if (ctx) {
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, targetW, targetH);
+              ctx.drawImage(img, 0, 0, targetW, targetH);
+              const compressed = canvas.toDataURL('image/jpeg', 0.86);
+              if (compressed && compressed.length < finalDataUrl.length) {
+                finalDataUrl = compressed;
+                finalMimeType = 'image/jpeg';
+              }
+            }
+          }
+        } catch (compressErr) {
+          console.warn('圖片壓縮略過，改用原圖：', rawName, compressErr);
+        }
+      }
+
+      const base64 = finalDataUrl.split(',')[1] || '';
+      if (!base64) throw new Error(`無法讀取檔案內容：${rawName}`);
+      return { file, dataUrl: finalDataUrl, base64, mimeType: finalMimeType, name: rawName };
+    }
+
+    // 支援於全域 AI 或各欄位專屬 AI 彈窗內直接 Ctrl+V / 貼上圖片
+    document.addEventListener('paste', async e => {
+      const isGlobalOpen = Boolean(globalAiModal && (globalAiModal.open || globalAiModal.hasAttribute('open')));
+      const isFieldOpen = Boolean(fieldAiModal && (fieldAiModal.open || fieldAiModal.hasAttribute('open')));
+      if (!isGlobalOpen && !isFieldOpen) return;
+
+      const clipboardData = e.clipboardData;
+      if (!clipboardData) return;
+
+      const pastedFiles = [];
+      if (clipboardData.items?.length) {
+        for (const item of clipboardData.items) {
+          if (item.kind === 'file' && (item.type.startsWith('image/') || item.type === 'application/pdf')) {
+            const f = item.getAsFile();
+            if (f) pastedFiles.push(f);
+          }
+        }
+      }
+      if (!pastedFiles.length && clipboardData.files?.length) {
+        for (const f of clipboardData.files) {
+          if (f.type.startsWith('image/') || f.type === 'application/pdf' || /\.(jpe?g|png|webp|gif|pdf)$/i.test(f.name || '')) {
+            pastedFiles.push(f);
+          }
+        }
+      }
+
+      if (!pastedFiles.length) return;
+      e.preventDefault();
+
+      if (isFieldOpen) {
+        await handleFieldAiSelectedFiles(pastedFiles);
+        showFieldAiStatus('info', '已貼上剪貼簿圖片', `已加入 ${pastedFiles.length} 張貼上圖片，可直接點擊下方按鈕開始 AI 辨識。`, false);
+      } else if (isGlobalOpen) {
+        await handleSelectedFiles(pastedFiles);
+        showAiStatus('info', '已貼上剪貼簿圖片', `已加入 ${pastedFiles.length} 張貼上圖片，可直接點擊「開始 AI 智慧辨識與填表」。`, false);
+      }
+    });
+
     let pendingFocusField = null;
 
     async function handleSelectedFiles(fileList) {
       const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'application/pdf'];
-      const newFiles = [...fileList].filter(f => allowedTypes.includes(f.type) || f.name.match(/\.(jpe?g|png|webp|gif|pdf)$/i));
+      const newFiles = [...fileList].filter(f => allowedTypes.includes(f.type) || String(f.name || '').match(/\.(jpe?g|png|webp|gif|pdf)$/i));
       if (!newFiles.length) {
         alert('請上傳圖片檔（JPG、PNG、WebP）或 PDF 檔案！');
         return;
       }
 
-      for (const file of newFiles) {
+      let failedCount = 0;
+      for (let i = 0; i < newFiles.length; i++) {
+        const file = newFiles[i];
         try {
-          const dataUrl = await fileToDataUrl(file);
-          const base64 = String(dataUrl).split(',')[1];
-          const mimeType = file.type || 'image/jpeg';
-          aiState.files.push({ file, dataUrl, base64, mimeType, name: file.name });
+          const item = await prepareAiFileItem(file, i + 1);
+          aiState.files.push(item);
         } catch (err) {
+          failedCount++;
           console.error('讀取檔案失敗：', file.name, err);
         }
       }
       renderAiFilesList();
+      if (failedCount > 0) {
+        showAiStatus('error', '部分檔案讀取失敗', `有 ${failedCount} 個檔案無法讀取，請確認檔案格式為 JPG、PNG、WebP 或 PDF 後再試。`, false);
+      }
 
-      if (pendingFocusField) {
+      if (pendingFocusField && aiState.files.length > 0) {
         const target = pendingFocusField;
         pendingFocusField = null;
         runAiAnalysis({ targetFocus: target });
@@ -2238,7 +2343,16 @@
 
     // Shared Gemini API Caller
     async function callGeminiApi(parts, apiKey, { isJson = true } = {}) {
-      let candidateModels = ['gemini-flash-latest', 'gemini-3.8-flash', 'gemini-2.5-flash', 'gemini-2.0-flash'];
+      const preferredModels = ['gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.0-flash', 'gemini-2.5-flash-lite'];
+      let candidateModels = [...preferredModels];
+
+      const isUsableTextVisionModel = name => {
+        const lower = String(name || '').toLowerCase();
+        if (!lower.startsWith('gemini-')) return false;
+        // 排除語音 TTS、原生音訊、純生圖、影片、嵌入、即時串流等不適用於病歷文字/圖片 JSON 辨識之模型
+        if (/(tts|audio|image|imagen|veo|embedding|aqa|live|robotics|computer-use|learnlm)/i.test(lower)) return false;
+        return true;
+      };
 
       try {
         const listUrl = `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`;
@@ -2247,11 +2361,15 @@
           const listData = await listResp.json();
           const available = (listData.models || [])
             .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
-            .map(m => m.name.replace(/^models\//, ''));
+            .map(m => m.name.replace(/^models\//, ''))
+            .filter(isUsableTextVisionModel);
 
           if (available.length) {
-            const flashModels = available.filter(m => m.includes('flash'));
-            candidateModels = [...new Set([...flashModels, ...candidateModels, ...available])];
+            const availableSet = new Set(available);
+            const preferredAvailable = preferredModels.filter(m => availableSet.has(m));
+            const otherFlash = available.filter(m => m.includes('flash') && !preferredAvailable.includes(m));
+            const otherModels = available.filter(m => !m.includes('flash') && !preferredAvailable.includes(m));
+            candidateModels = [...new Set([...preferredAvailable, ...otherFlash, ...otherModels])].slice(0, 6);
           }
         }
       } catch (e) {
@@ -2265,31 +2383,51 @@
       for (const model of candidateModels) {
         try {
           const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const payload = { contents: [{ parts }] };
+          if (isJson) {
+            payload.generationConfig = { responseMimeType: 'application/json' };
+          }
           const resp = await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ contents: [{ parts }] })
+            body: JSON.stringify(payload)
           });
 
           if (!resp.ok) {
             const errBody = await resp.json().catch(() => ({}));
-            throw new Error(errBody.error?.message || `HTTP ${resp.status} ${resp.statusText}`);
+            const errMsg = errBody.error?.message || `HTTP ${resp.status} ${resp.statusText}`;
+            const err = new Error(errMsg);
+            // 金鑰錯誤、權限錯誤或圖片總容量過大時，切換其他模型也不會成功，直接中止回報
+            if (resp.status === 403 || /API[_ ]KEY|API key not valid|payload size|exceeds/i.test(errMsg)) {
+              err.fatal = true;
+            }
+            throw err;
           }
 
           const data = await resp.json();
-          const textResponse = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          const responseParts = data.candidates?.[0]?.content?.parts || [];
+          const textResponse = responseParts
+            .filter(p => typeof p?.text === 'string' && !p.thought)
+            .map(p => p.text)
+            .join('\n')
+            .trim();
           if (!isJson) {
-            if (!textResponse.trim()) throw new Error('AI 回傳內容為空');
-            rawResultText = textResponse.trim();
+            if (!textResponse) throw new Error('AI 回傳內容為空');
+            rawResultText = textResponse;
             break;
           }
-          const jsonMatch = textResponse.match(/\{[\s\S]*\}/);
+          const cleanedJsonText = textResponse
+            .replace(/^```(?:json)?\s*/i, '')
+            .replace(/\s*```$/i, '')
+            .trim();
+          const jsonMatch = cleanedJsonText.match(/\{[\s\S]*\}/);
           if (!jsonMatch) throw new Error('AI 回傳內容不包含有效的 JSON 結構');
           resultJson = JSON.parse(jsonMatch[0]);
           break;
         } catch (e) {
           lastError = e;
           console.warn(`Model ${model} failed, trying fallback...`, e);
+          if (e?.fatal) break;
         }
       }
 
@@ -2494,23 +2632,22 @@
         }
 
         const resultJson = await callGeminiApi(parts, aiState.apiKey);
-        clearInterval(fieldProgressTimer);
-        setFieldAiProgress(100, '提煉完成 (100%)！正在帶入欄位...');
         clearInterval(progressTimer);
         setAiProgress(100, '分析完成 (100%)！正在帶入欄位...');
 
         // Auto-fill form fields
         let filledCount = 0;
 
-        if (resultJson.hospital) {
+        if (typeof resultJson.hospital === 'string' && resultJson.hospital.trim()) {
+          const hospitalVal = resultJson.hospital.trim();
           if (state.mode === 'discharge') {
             const el = $('dischargeHospital');
-            if (el) { el.value = resultJson.hospital; filledCount++; }
+            if (el) { el.value = hospitalVal; filledCount++; }
           } else {
             $('newSource').value = '醫院出院';
             updateAdmissionSource();
             const el = $('admissionHospital');
-            if (el) { el.value = resultJson.hospital; filledCount++; }
+            if (el) { el.value = hospitalVal; filledCount++; }
           }
         }
 
@@ -2545,20 +2682,23 @@
           filledCount++;
         }
 
-        if (resultJson.tubes && resultJson.tubes !== '無' && !['無法確定', '待確認', '不詳', '未知'].includes(resultJson.tubes.trim())) {
-          const tLower = resultJson.tubes.toLowerCase();
-          if (tLower.includes('ng') || resultJson.tubes.includes('鼻胃管')) {
+        const tubesText = Array.isArray(resultJson.tubes)
+          ? resultJson.tubes.map(v => String(v || '').trim()).filter(Boolean).join('、')
+          : String(resultJson.tubes || '').trim();
+        if (tubesText && tubesText !== '無' && !['無法確定', '待確認', '不詳', '未知'].includes(tubesText)) {
+          const tLower = tubesText.toLowerCase();
+          if (tLower.includes('ng') || tubesText.includes('鼻胃管')) {
             $('feeding').value = '留置鼻胃管（NG tube）';
             updateFeedingFields();
-            const sizeMatch = resultJson.tubes.match(/(\d{2}Fr)/i);
-            if (sizeMatch && $('tubeSize')) $('tubeSize').value = sizeMatch[1].toUpperCase();
+            const sizeMatch = tubesText.match(/(\d{2}\s*Fr)/i);
+            if (sizeMatch && $('tubeSize')) $('tubeSize').value = sizeMatch[1].replace(/\s+/g, '').replace(/fr/i, 'Fr');
             filledCount++;
-          } else if (tLower.includes('peg') || resultJson.tubes.includes('胃造口')) {
+          } else if (tLower.includes('peg') || tubesText.includes('胃造口')) {
             $('feeding').value = '留置胃造口管（PEG tube）';
             updateFeedingFields();
             filledCount++;
           } else {
-            $('tubes').value = normalizeDateToSlash(resultJson.tubes.trim());
+            $('tubes').value = normalizeDateToSlash(tubesText);
             filledCount++;
           }
         }
@@ -3276,6 +3416,7 @@ ${state.lastRecord}`;
     fieldAiFileInput?.addEventListener('change', e => {
       if (e.target.files?.length) {
         handleFieldAiSelectedFiles(e.target.files);
+        e.target.value = '';
       }
     });
 
@@ -3287,7 +3428,7 @@ ${state.lastRecord}`;
 
     async function handleFieldAiSelectedFiles(fileList) {
       const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'application/pdf'];
-      const newFiles = [...fileList].filter(f => allowedTypes.includes(f.type) || f.name.match(/\.(jpe?g|png|webp|gif|pdf)$/i));
+      const newFiles = [...fileList].filter(f => allowedTypes.includes(f.type) || String(f.name || '').match(/\.(jpe?g|png|webp|gif|pdf)$/i));
       if (!newFiles.length) {
         alert('請上傳圖片檔（JPG、PNG、WebP）或 PDF 檔案！');
         return;
@@ -3295,17 +3436,21 @@ ${state.lastRecord}`;
       const task = fieldAiTasks[currentFieldAiKey];
       if (!task) return;
 
-      for (const file of newFiles) {
+      let failedCount = 0;
+      for (let i = 0; i < newFiles.length; i++) {
+        const file = newFiles[i];
         try {
-          const dataUrl = await fileToDataUrl(file);
-          const base64 = String(dataUrl).split(',')[1];
-          const mimeType = file.type || 'image/jpeg';
-          task.files.push({ file, dataUrl, base64, mimeType, name: file.name });
+          const item = await prepareAiFileItem(file, i + 1);
+          task.files.push(item);
         } catch (err) {
+          failedCount++;
           console.error('讀取檔案失敗：', file.name, err);
         }
       }
       renderFieldAiFilesList();
+      if (failedCount > 0) {
+        showFieldAiStatus('error', '部分檔案讀取失敗', `有 ${failedCount} 個檔案無法讀取，請確認檔案格式為 JPG、PNG、WebP 或 PDF 後再試。`, false);
+      }
     }
 
     function renderFieldAiFilesList() {

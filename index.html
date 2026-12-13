@@ -810,7 +810,7 @@
 
             <details><summary class="guide-toggle">🗓️ 紀錄日期時間規範</summary><div class="guide-content"><p>所有日期與時間格式標準化規範：</p><ul><li><strong>斜線「/」為主要標準格式</strong>：民國年/MM/DD（例如 <code>115/09/15 14:30</code>），嚴格杜絕橫線「-」，符合台灣長照書寫規範。</li><li><strong>西元自動轉民國年</strong>：直接點擊日曆圖示或手動貼上西元年（如 2026/09/15），系統會全自動精準換算為民國年。</li></ul></div></details>
 
-            <details><summary class="guide-toggle">🚀 全域 AI 智慧輔助（出院病摘／回診單／管路留置單自動辨識與填表）</summary><div class="guide-content"><p>點擊頂端「✨ AI 智慧輔助（出院病摘／相關資料自動辨識）」按鈕，開啟全域辨識：</p><ul><li><strong>圖文多元並行輸入</strong>：支援拍照/上傳出院病摘、處方箋、回診預約單、管路單照片（JPG、PNG、WebP、PDF），亦可同時直接貼上電子病歷文字，圖文相互印證對照。</li><li><strong>回診單自動填表</strong>：自動辨識回診日期與科別（如 <code>115/09/25 心臟內科</code>），並將注意事項（如空腹抽血、家屬陪同）自動填入回診補充事項。</li><li><strong>管路留置單自動填表</strong>：自動辨識鼻胃管（種類、14Fr/16Fr/18Fr 尺寸、更換日期）、導尿管 Foley 與胃造口管 PEG，自動帶入表單。</li><li><strong>多任務背景續跑</strong>：啟動分析後，即使關閉彈窗跳出，按鈕旁徽章會即時顯示百分比（<code>10%</code> → <code>45%</code> → <code>✓ 100%</code>），且可同時開啟其他欄位分析，互不干擾。</li></ul></div></details>
+            <details><summary class="guide-toggle">🚀 全域 AI 智慧輔助（出院病摘／回診單／管路留置單自動辨識與填表）</summary><div class="guide-content"><p>點擊頂端「✨ AI 智慧輔助（出院病摘／相關資料自動辨識）」按鈕，開啟全域辨識：</p><ul><li><strong>多元輸入與貼圖支援</strong>：支援拍照／上傳、拖曳或直接 <code>Ctrl+V</code> 貼上圖片（JPG、PNG、WebP、PDF；高畫質照片會自動壓縮），亦可同時貼上病歷文字交叉印證。</li><li><strong>確定內容自動帶入</strong>：文件中明確記載的項目（如姓名、年齡、性別、出院醫院、住院過程、出院診斷、管路、口服藥與回診資訊）會自動先帶入對應欄位。</li><li><strong>精準提醒不干擾</strong>：照片或檔案中完全沒出現的內容不會亂填也不會跳提醒；只有<strong>有出現但不確定</strong>（如字跡模糊、劑量或縮寫存疑、已提管路但缺關鍵規格日期）的項目，才會在待確認視窗提醒核對。</li><li><strong>多任務背景續跑</strong>：啟動分析後，即使關閉彈窗跳出，按鈕旁徽章會即時顯示百分比（<code>10%</code> → <code>45%</code> → <code>✓ 100%</code>），且可同時開啟其他欄位分析，互不干擾。</li></ul></div></details>
 
             <details><summary class="guide-toggle">✨ 各欄位專屬 AI 智慧提煉（交班故事連貫敘事、出院診斷含數值、用藥防呆）</summary><div class="guide-content"><p>在「病況描述／交班重點」、「疾病／病史」、「口服藥內容」欄位旁，均設有「✨ 專屬 AI」按鈕：</p><ul><li><strong>專屬運作保證</strong>：僅會分析並填入該單一目標欄位，與全域 AI 及其他表單欄位互不相通，絕不影響或覆寫其他欄位。</li><li><strong>病況描述／交班重點（無標題、不條列、故事化連貫敘事）</strong>：開頭<strong>絕對無「標題：」或「病況描述：」前綴</strong>；專注於臨床核心重點，<strong>不寫姓名年齡、不用條列式、不分段換行</strong>，融合成一篇通順流暢的連貫故事段落。</li><li><strong>疾病／病史（出院診斷呈現與檢驗數值保留）</strong>：若資料來源確定只有出院診斷，<strong>直接以「出院診斷：1. 2. 3.」呈現</strong>，不強行硬拆主要與過去病史；若有明確佐證區分才分流；<strong>若附有重要臨床檢驗數值（高血鈉 Na 156、低血鉀 K 2.8、Cr 3.2 等），絕對 100% 完整保留</strong>。</li><li><strong>專業名詞中英文規範（清爽不雜亂原則）</strong>：常見簡單疾病（如高血壓、糖尿病、骨折等）<strong>一律不附英文</strong>；少見特殊診斷（如 AMI、BPH、VVS、PEG 等）若 3 個不夠可<strong>視情況彈性增加</strong>，以幫助同仁學習臨床新知並保持紀錄整潔。</li><li><strong>離題防呆機制</strong>：若上傳內容與該欄位主題差距過大（如生活雜談），AI 將發揮臨床專業斟酌不予帶入。</li></ul></div></details>
 
@@ -1553,7 +1553,7 @@
       if(quick) quick.innerHTML='<div class="guide-quick-start-head"><div class="guide-qs-badge">🚀 快速開始</div><div class="guide-qs-subtitle">4 個簡單步驟，輕鬆產出合規護理紀錄</div></div><div class="guide-steps-grid"><div class="guide-step-card"><div class="guide-step-card-head"><span class="guide-step-num">步驟 1</span><strong class="guide-step-title">選擇紀錄類型</strong></div><p class="guide-step-text">切換選擇<strong>「新入住紀錄」</strong>或<strong>「出院紀錄」</strong>，表單將自動套用對應的護理評估架構。</p></div><div class="guide-step-card"><div class="guide-step-card-head"><span class="guide-step-num">步驟 2</span><strong class="guide-step-title">AI 智慧輔助 <span class="guide-badge-opt">選用</span></strong></div><p class="guide-step-text">可上傳出院病摘、回診單或貼上病歷文字；<span class="guide-hl-note">按下「AI 分析」後，資料才會安全傳送至您設定的 AI 服務</span>。</p></div><div class="guide-step-card"><div class="guide-step-card-head"><span class="guide-step-num">步驟 3</span><strong class="guide-step-title">檢視與填寫欄位</strong></div><p class="guide-step-text">依序填寫或檢視左側表單；標示紅色 <span class="required" style="font-weight:900;">*</span> 之項目為機構評鑑核心必填欄位。</p></div><div class="guide-step-card"><div class="guide-step-card-head"><span class="guide-step-num">步驟 4</span><strong class="guide-step-title">雙重覆核與確認完整性</strong></div><p class="guide-step-text">AI 結果與右側護理紀錄<span class="guide-hl-warn">均須由填寫人員逐項核對</span>，確認無誤後再按下<strong>「確認護理紀錄有無完整性」</strong>。</p></div></div>';
       setEntry('基本操作與必填欄位','📖 基本操作與必填欄位','<p>左側欄位完成後，右側護理紀錄會即時更新。紅色 <span class="required">*</span> 為必填欄位；標示「選填」的內容可依實際情形留白。</p><p class="guide-tip">按下「確認護理紀錄有無完整性」後，系統會標示未完成的必填欄位；請由填寫人員核對是否符合機構表單規範。</p>');
       setEntry('紀錄日期時間','🗓️ 紀錄日期時間','<p>可直接輸入民國年格式，例如 <kbd>115/09/16 14:30</kbd>，也可按日曆圖示選取日期與時間。</p><p class="guide-tip">系統會協助統一常見日期分隔格式；送出前仍請核對民國年、月份、日期與時間是否正確。</p>');
-      setEntry('全域 AI 智慧輔助','🚀 AI 智慧輔助：使用與人工覆核','<p>按下分析後，上傳的文件或貼上的文字才會傳送至您設定的 AI 服務進行處理。請只使用本次紀錄所需資料，並依機構個資規範處理。</p><ul><li>可上傳出院病摘、處方箋、回診單、管路單等資料，或貼上電子病歷文字。</li><li>系統會嘗試辨識回診、管路與其他欄位內容；辨識結果僅供整理參考，不代表已完成臨床判定或核對。</li><li>請依原始文件、實際評估、醫囑、個別照護計畫與機構 SOP 逐項確認後，再採用或修正內容。</li><li>若資料不完整、辨識不確定或與實際情形不一致，請不要直接帶入護理紀錄。</li></ul>');
+      setEntry('全域 AI 智慧輔助','🚀 AI 智慧輔助：使用與人工覆核','<p>按下分析後，上傳的文件或貼上的文字才會傳送至您設定的 AI 服務進行處理。請只使用本次紀錄所需資料，並依機構個資規範處理。</p><ul><li><strong>多元輸入與直接貼圖</strong>：可拍照／上傳、拖曳或直接按 <kbd>Ctrl+V</kbd> 貼上出院病摘、處方箋、回診單、管路單圖片（高畫質照片會自動壓縮），亦可同時貼上電子病歷文字。</li><li><strong>確定內容自動先帶入</strong>：文件中明確記載的資料（如姓名、年齡、性別、出院醫院、住院過程、診斷、管路、口服藥與回診日期）會自動先填入表單。</li><li><strong>有出現但不確定才跳視窗提醒</strong>：檔案中完全沒出現的項目會直接留白、不額外提醒；只有文件裡<strong>有出現但模糊、劑量或縮寫存疑</strong>的內容，才會在待確認視窗列出請您雙重核對。</li><li><strong>人工覆核原則</strong>：辨識結果僅供整理參考，請依原始文件、實際評估、醫囑、個別照護計畫與機構 SOP 逐項確認後再採用或修正。</li></ul>');
       setEntry('各欄位專屬 AI','✨ 各欄位專屬 AI 智慧整理','<p>「病況描述／交班重點」、「疾病／病史」與「口服藥內容」可個別使用 AI 整理。</p><ul><li>系統原則上只處理目前指定欄位；送出前請確認內容範圍，完成後請核對是否有遺漏、誤植或不符合原始資料之處。</li><li>整理結果應維持客觀、可追溯；姓名、檢驗值、管路、藥品、診斷與處置等資料均須回到原始文件確認。</li><li>若上傳內容與欄位主題不相符，請改用人工填寫或重新提供適當資料。</li></ul>');
       setEntry('口服藥內容','💊 口服藥內容與天數','<p>用藥內容請以處方、藥袋或醫囑為準。系統若協助辨識，僅用於整理，不取代給藥核對。</p><ul><li>可依醫院與科別分組，保留醫院科別名稱（不加【】符號，直接以文字銜接如：成大醫院 心臟內科 Bokey 100mg...），各藥物間以頓號「、」相隔。</li><li>完整保留藥名、劑型（顆、半顆、水劑ml、散劑包）、規格、劑量、途徑、頻次及必要天數。</li><li>系統會嘗試分辨開立天數與發放總數；請由護理人員依原始資料再次核對。</li><li>水劑、粉劑、吸入劑、貼片與胰島素等單位，請依實際醫囑確認後填寫。</li></ul>');
       setEntry('完整護理紀錄「✨ 整理優化內容」','📝 完整護理紀錄「✨ 整理優化內容」','<p>此功能用於協助調整語句順暢與全形標點，並套用長照標準排版架構。</p><ul><li><strong>開頭前三行緊密相連不留空行：</strong>最上方「護理焦點：...」、「紀錄日期時間：...」、「住民姓名：...」三行緊密相連無空行輸出。</li><li><strong>大區塊空行間隔（雙換行）：</strong>基本評估、病況歷程故事、出院診斷清單、口服藥物、回診安排與結論處置等各大區塊間，維持空一行層次分明排版。</li><li><strong>客觀數據完全保留：</strong>姓名、生命徵象、GCS、肌力、檢驗值、管路、藥品等數據皆原始維持，優化後仍須由填寫人員核對確認。</li><li>「重新優化」可即時產生另一份建議版本，隨時彈性調整。</li></ul>');
@@ -2582,21 +2582,23 @@
 - 管路置放／更換日期 (tubeDate)：若病摘或管路單有記載管路置放或更換日期，格式一律以 民國年/MM/DD（例如 115/04/09）填寫，以斜線「/」為主，嚴禁使用橫線「-」。
 - 回診單與回診安排 (followUp)：若上傳資料包含出院病摘或所附「回診預約單／掛號單」，請精準辨識出回診日期與科別（格式一律為 民國年/MM/DD 科別，例如「115/09/25 心臟內科」；無則填「無安排回診」）。
 - 回診補充事項 (followUpNote)：若回診單或處方箋有回診注意事項（例如「需空腹抽血」、「由家屬陪同回診」、「回診前先照胸部X光」等），請完整填入 followUpNote；若無補充請填空字串 ""。
-- 住民姓名 (residentName) 與性別 (gender)：若清楚可見請填寫，若已遮蔽或無法辨識請填空字串。
+- 住民姓名 (residentName)、年齡 (residentAge) 與性別 (gender)：若文件清楚記載請填寫（residentAge 請填純數字，如 "82"；若為出生日期且可明確換算年齡亦可換算），若已遮蔽、未出現或無法確定請填空字串 ""。
 
 【5. 臨床安全雙核對待確認項目 (uncertainties)】
-- 目的：長照機構住民給藥與照護必須嚴格落實病人安全。若病摘或處方中有任何字跡潦草、模糊、部分遮蔽、劑量/頻率/途徑不明、管路置放日期缺漏、診斷縮寫有多種解讀可能、或無法 100% 確定之資訊，絕對不可妄加揣測！
-- 凡是有任何模糊、疑慮、缺漏、或需護理人員再次查證核對之處，務必將每一項列入 uncertainties 陣列中：
-  * field: 相關欄位或項目名稱（如：口服藥物、管路留置日期、出院診斷、回診安排、體溫血壓等）
-  * fieldId: 對應表單欄位 ID（如 medications, medDays, diagnosis, conditionNote, tubes, tubesDateStart, tubeDateStart, followUp, admissionHospital, dischargeHospital, residentName）
-  * reason: 具體不確定原因（如：「Cravit 劑量字跡模糊，可能為 250mg 或 500mg」、「未註明 Foley 留置確切日期」、「診斷寫 MS，可能為多發性硬化症 Multiple Sclerosis 或二尖瓣狹窄 Mitral Stenosis」）
-  * suggestion: 建議護理人員採取的查證動作（如：「請查閱出院藥袋核對規格與數量」、「請向住民家屬或出院醫院病歷室確認確切置管日期」）
-- 若整份文件所有字跡與資訊極為清晰、毫無任何模糊或不確定之處，則 uncertainties 請回傳空陣列 []。
+- 核心原則（沒出現不講，有出現但不確定才講）：
+  1. 【文件未出現之內容，絕對不要列入 uncertainties】：若上傳照片、圖片或文字中「完全沒有提到、未拍攝到」某個表單欄位（例如只拍了藥袋而沒拍到生命徵象、管路或回診單），該欄位留空即可，【絕對不可】因為沒出現就將其列為缺漏或放進 uncertainties！
+  2. 【僅針對「有出現但不確定」的項目提醒】：只有當文件裡**明確有出現相關內容**，但有字跡潦草、模糊、部分遮蔽、劑量／頻率／途徑不明、診斷縮寫有多種解讀可能，或是**已明確提及某項目（例如有寫留置 Foley）卻缺少關鍵規格或置放日期**時，才列入 uncertainties 陣列中，於視窗提示護理人員核對：
+     * field: 相關欄位或項目名稱（如：口服藥物、管路留置日期、出院診斷、回診安排、住民年齡等）
+     * fieldId: 對應表單欄位 ID（如 medications, medDays, diagnosis, conditionNote, tubes, tubesDateStart, tubeDateStart, followUp, admissionHospital, dischargeHospital, residentName, residentAge）
+     * reason: 具體不確定原因（如：「Cravit 劑量字跡模糊，可能為 250mg 或 500mg」、「有記載留置 Foley 但未註明確切置放日期」、「診斷寫 MS，可能為多發性硬化症 Multiple Sclerosis 或二尖瓣狹窄 Mitral Stenosis」）
+     * suggestion: 建議護理人員採取的查證動作（如：「請查閱出院藥袋核對規格與數量」、「請向住民家屬或出院醫院病歷室確認確切置管日期」）
+- 若文件裡有出現的資訊都清晰無疑，則 uncertainties 請回傳空陣列 []。
 
 請嚴格輸出純 JSON 格式，絕對不要包含任何 markdown 標記或程式碼區塊（不要包含任何反引號標籤）：
 {
   "hospital": "",
   "residentName": "",
+  "residentAge": "",
   "gender": "",
   "diagnosis": "",
   "conditionNote": "",
@@ -2660,6 +2662,15 @@
         if (isDefiniteText(resultJson.residentName) && !$('residentName').value.trim()) {
           $('residentName').value = resultJson.residentName.trim();
           filledCount++;
+        }
+
+        if (resultJson.residentAge !== undefined && !$('residentAge').value.trim()) {
+          const ageStr = String(resultJson.residentAge || '').replace(/[^\d]/g, '');
+          const ageNum = Number(ageStr);
+          if (ageStr && Number.isFinite(ageNum) && ageNum > 0 && ageNum <= 130) {
+            $('residentAge').value = String(ageNum);
+            filledCount++;
+          }
         }
 
         if (resultJson.gender && ['男性', '女性'].includes(resultJson.gender)) {
@@ -2757,7 +2768,7 @@
         }
 
         // Trigger input & change events for touched state and live preview update
-        ['residentName', 'gender', 'newSource', 'admissionHospital', 'dischargeHospital', 'feeding', 'tubeSize', 'tubes', 'diagnosis', 'conditionNote', 'medications', 'medDays', 'followUp'].forEach(id => {
+        ['residentName', 'residentAge', 'gender', 'newSource', 'admissionHospital', 'dischargeHospital', 'feeding', 'tubeSize', 'tubes', 'diagnosis', 'conditionNote', 'medications', 'medDays', 'followUp'].forEach(id => {
           const el = $(id);
           if (el && el.value) {
             state.touchedFields.add(id);
@@ -3918,7 +3929,7 @@ ${state.lastRecord}`;
       return record.replace(cleanOutput, manualOutput);
     };
 
-    $('appVersion').textContent='版本日期：115/09/16｜功能優化'; $('appVersion').setAttribute('aria-label','版本日期：115年09月16日，功能優化');
+    $('appVersion').textContent='版本日期：115/12/13｜功能優化'; $('appVersion').setAttribute('aria-label','版本日期：115年12月13日，功能優化');
   </script>
 </body>
 </html>

@@ -2686,11 +2686,11 @@
 
 【3. 口服藥內容 (medications) 與天數 (medDays) - 極重要判斷規則】：
 - 僅填入完全確定的用藥，不可添加不確定內容。
-- 用藥排版與科別分組規範（絕對不用數字條列式）：
-  * 同一醫院、同一科別的多種藥物，以頓號「、」相隔。
-  * 不同醫院或不同科別的藥物群組，必須以全形分號「；」相隔；每組都要以「醫院名稱 科別：」開頭。
-  * 例如：成大醫院 心臟內科：Bokey 100mg 1顆 PO QD、Madopar 250mg 半顆 PO TID；成大醫院 神經內科：Levodopa 100mg 1顆 PO TID。
-  * 若原始資料沒有可確認的醫院或科別，不可臆測分組，直接依序列出藥品即可。
+- 用藥排版、科別與來源（出院用藥／自備藥）分組規範（絕對不用數字條列式）：
+  * 同一醫院、同一科別、同一來源性質（出院用藥／自備藥）的多種藥物，以頓號「、」相隔。
+  * 不同醫院、不同科別或不同來源性質（例如同時有出院用藥與自備藥）的藥物群組，必須以全形分號「；」相隔。
+  * 【務必清楚標註科別與用藥性質（出院用藥／自備藥）】：若原始文件或圖片中有明確記載用藥所屬之「醫院／科別」及／或「出院用藥（出院帶藥）」、「自備藥（家屬自備／原有慢性病處方）」等資訊，請清楚寫在該組開頭（例如：「成大醫院 心臟內科 出院用藥：Bokey 100mg 1顆 PO QD、Madopar 250mg 半顆 PO TID；神經內科 自備藥：Levodopa 100mg 1顆 PO TID」）。
+  * 若只明確出現其中一部分（例如僅有「出院用藥」或僅有「自備藥」或僅有「心臟內科」），即依實際有記載之資訊標註（如「出院用藥：...」、「自備藥：...」）；完全未記載醫院、科別或來源性質時，不可臆測，直接依序列出藥品即可。
 - 用藥核心要素與各劑型（膠囊、顆粒錠劑、水劑藥水、粉劑散劑）精準書寫規範：
   * 每種藥物必須清楚包含：【藥名】、【規格劑量】、【每次劑量與單位】、【使用途徑（PO/SL等）】、【時間頻率（QD/BID/TID/QID/QHS/PRN等）】。
   * 【每次顆粒數／水劑量精準辨識（極重要：可能一次半顆、兩顆，務必如實精準標註）】：
@@ -2727,7 +2727,18 @@
 - 管路置放／更換日期 (tubeDate)：若病摘或管路單有記載管路置放或更換日期，格式一律以 民國年/MM/DD（例如 115/04/09）填寫，以斜線「/」為主，嚴禁使用橫線「-」。
 - 回診單與回診安排 (followUp)：若上傳資料包含出院病摘或所附「回診預約單／掛號單」，請精準辨識出回診日期與科別（格式一律為 民國年/MM/DD 科別，例如「115/09/25 心臟內科」；無則填「無安排回診」）。
 - 回診補充事項 (followUpNote)：若回診單或處方箋有回診注意事項（例如「需空腹抽血」、「由家屬陪同回診」、「回診前先照胸部X光」等），請完整填入 followUpNote；若無補充請填空字串 ""。
-- 住民姓名 (residentName)、年齡 (residentAge) 與性別 (gender)：若文件清楚記載請填寫（residentAge 請填純數字，如 "82"；若為出生日期且可明確換算年齡亦可換算），若已遮蔽、未出現或無法確定請填空字串 ""。
+- 住民姓名 (residentName)、年齡 (residentAge) 與性別 (gender)：
+  * residentName 與 residentAge：若文件清楚記載請填寫（residentAge 請填純數字，如 "82"；若為出生日期且可明確換算年齡亦可換算），若已遮蔽、未出現或無法確定請填空字串 ""。
+  * gender（性別，僅限填 "男性"、"女性" 或 ""）：請綜合判斷所有可明確佐證性別之資訊並自動帶入：
+    1) 直接標示：男／男性／男生／M／Male、女／女性／女生／F／Female、性別勾選框、年齡性別簡寫（如 82y/o M、78/F、85歲男性）。
+    2) 台灣身分證字號或居留證號第 2 碼（英文字母後第 1 碼數字）：1 或 8 代表「男性」、2 或 9 代表「女性」（例如 A123456789 → "男性"、B223456789 → "女性"）。
+    3) 其他明確佐證：稱謂（先生／老先生／伯伯／阿公／爺爺 → "男性"；女士／小姐／太太／夫人／阿嬤／婆婆／奶奶 → "女性"）、病歷人稱（他／她）、明確具生理性別特異性之科別或診斷（如攝護腺肥大 BPH／攝護腺癌／睪丸 → "男性"；子宮／卵巢／婦科／產次／停經 → "女性"）。
+    4) 若完全無任何佐證或前後矛盾無法確定，請填空字串 ""。
+- GCS 昏迷指數分數 (gcsEye, gcsVerbal, gcsMotor)：若文件或圖片中有明確記載目前或出院時之 GCS 分數（如「GCS: E4V5M6」、「E4 V5 M6」、「E3VTM5」、「E4VEM6」、「E3VAM5」、「ECV4M6」、「GCS 15分」等），請分別填入對應選項代碼：
+  * gcsEye：僅限 "E4"、"E3"、"E2"、"E1"、"EC"（無明確記載填 ""）。
+  * gcsVerbal：僅限 "V5"、"V4"、"V3"、"V2"、"V1"、"VT"、"VE"、"VA"（氣切無法發聲填 "VT"、插管無法發聲填 "VE"、失語症填 "VA"；無明確記載填 ""）。
+  * gcsMotor：僅限 "M6"、"M5"、"M4"、"M3"、"M2"、"M1"（無明確記載填 ""）。
+  * 安全原則：若僅寫總分「GCS 15分 / GCS: 15」（唯一對應 E4/V5/M6）或「GCS 3分 / GCS: 3」（唯一對應 E1/V1/M1）可對應填入；若僅寫其他總分（如 GCS 10 分）而無 E/V/M 分項，絕對不可自行猜測拆項，三欄皆填空字串 ""。若文件未提及 GCS，三欄皆填 "" 且不列入 uncertainties。
 
 【5. 臨床安全雙核對待確認項目 (uncertainties)】
 - 核心原則（沒出現不講，有出現但不確定才講）：
@@ -2745,6 +2756,9 @@
   "residentName": "",
   "residentAge": "",
   "gender": "",
+  "gcsEye": "",
+  "gcsVerbal": "",
+  "gcsMotor": "",
   "diagnosis": "",
   "conditionNote": "",
   "tubes": "",
@@ -2818,10 +2832,91 @@
           }
         }
 
-        if (resultJson.gender && ['男性', '女性'].includes(resultJson.gender)) {
-          $('gender').value = resultJson.gender;
+        const normalizeGenderValue = (val, fallbackText = '') => {
+          const s = String(val || '').trim();
+          if (s) {
+            if (/^(?:男性|男|男生|male|m|man|mr\.?)$/i.test(s) || /(?:^|[\s:：/／])(?:男性|男生|male)(?:$|[\s/／])/i.test(s)) return '男性';
+            if (/^(?:女性|女|女生|female|f|woman|ms\.?|mrs\.?)$/i.test(s) || /(?:^|[\s:：/／])(?:女性|女生|female)(?:$|[\s/／])/i.test(s)) return '女性';
+          }
+          const txt = String(fallbackText || '');
+          if (!txt) return '';
+          // 1. 台灣身分證／居留證第 2 碼（1/8 = 男性, 2/9 = 女性）
+          const idMatch = txt.match(/\b[A-Za-z]([1289])\d{8}\b/);
+          if (idMatch) return (idMatch[1] === '1' || idMatch[1] === '8') ? '男性' : '女性';
+          // 2. 明確性別欄位或年齡/性別簡寫
+          if (/(?:性別|Sex|Gender)\s*[:：=]?\s*(?:男性|男生|男|Male\b|M\b)|\b\d{1,3}\s*(?:歲|y\/?o|yo)?\s*[/／]?\s*(?:男性|男生|M\b|Male\b)/i.test(txt)) return '男性';
+          if (/(?:性別|Sex|Gender)\s*[:：=]?\s*(?:女性|女生|女|Female\b|F\b)|\b\d{1,3}\s*(?:歲|y\/?o|yo)?\s*[/／]?\s*(?:女性|女生|F\b|Female\b)/i.test(txt)) return '女性';
+          // 3. 生理性別特異性診斷佐證
+          const hasMaleClue = /攝護腺|前列腺|睪丸|陰莖|BPH\b|TURP\b/i.test(txt);
+          const hasFemaleClue = /子宮|卵巢|陰道|停經|婦科|產次|孕產|乳癌/i.test(txt);
+          if (hasMaleClue && !hasFemaleClue) return '男性';
+          if (hasFemaleClue && !hasMaleClue) return '女性';
+          return '';
+        };
+
+        let genderFilled = false;
+        const resolvedGender = normalizeGenderValue(resultJson.gender, rawInputText);
+        if (resolvedGender) {
+          $('gender').value = resolvedGender;
+          genderFilled = true;
           filledCount++;
         }
+
+        const extractGcsValues = (json, fallbackText = '') => {
+          const validE = new Set(['E4', 'E3', 'E2', 'E1', 'EC']);
+          const validV = new Set(['V5', 'V4', 'V3', 'V2', 'V1', 'VT', 'VE', 'VA']);
+          const validM = new Set(['M6', 'M5', 'M4', 'M3', 'M2', 'M1']);
+          let e = String(json?.gcsEye || '').trim().toUpperCase().replace(/\s+/g, '');
+          let v = String(json?.gcsVerbal || '').trim().toUpperCase().replace(/\s+/g, '');
+          let m = String(json?.gcsMotor || '').trim().toUpperCase().replace(/\s+/g, '');
+          if (e && /^[1-4C]$/.test(e)) e = 'E' + e;
+          if (v && /^[1-5TEA]$/.test(v)) v = 'V' + v;
+          if (m && /^[1-6]$/.test(m)) m = 'M' + m;
+
+          const parseCombined = str => {
+            const s = String(str || '').toUpperCase();
+            if (!s) return;
+            const full = s.match(/E([1-4C])\s*[-/,]?\s*V([1-5TEA])\s*[-/,]?\s*M([1-6])/);
+            if (full) {
+              if (!validE.has(e)) e = 'E' + full[1];
+              if (!validV.has(v)) v = 'V' + full[2];
+              if (!validM.has(m)) m = 'M' + full[3];
+              return;
+            }
+            const gcsTotal = s.match(/\bGCS\s*[:：=]?\s*(15|3)(?:\s*分|\s*\/\s*15|\b)/);
+            if (gcsTotal && !validE.has(e) && !validV.has(v) && !validM.has(m)) {
+              if (gcsTotal[1] === '15') { e = 'E4'; v = 'V5'; m = 'M6'; }
+              else if (gcsTotal[1] === '3') { e = 'E1'; v = 'V1'; m = 'M1'; }
+            }
+          };
+
+          if (json?.gcs) parseCombined(json.gcs);
+          if ((!validE.has(e) || !validV.has(v) || !validM.has(m)) && fallbackText) {
+            parseCombined(fallbackText);
+          }
+
+          return {
+            eye: validE.has(e) ? e : '',
+            verbal: validV.has(v) ? v : '',
+            motor: validM.has(m) ? m : ''
+          };
+        };
+
+        const gcsFilledIds = [];
+        const resolvedGcs = extractGcsValues(resultJson, rawInputText);
+        if (resolvedGcs.eye && $('gcsEye')) {
+          $('gcsEye').value = resolvedGcs.eye;
+          gcsFilledIds.push('gcsEye');
+        }
+        if (resolvedGcs.verbal && $('gcsVerbal')) {
+          $('gcsVerbal').value = resolvedGcs.verbal;
+          gcsFilledIds.push('gcsVerbal');
+        }
+        if (resolvedGcs.motor && $('gcsMotor')) {
+          $('gcsMotor').value = resolvedGcs.motor;
+          gcsFilledIds.push('gcsMotor');
+        }
+        if (gcsFilledIds.length > 0) filledCount++;
 
         if (isDefiniteText(resultJson.diagnosis)) {
           const cleanDiag = normalizeDateToSlash(String(resultJson.diagnosis).replace(/[\[\]]/g, '').trim());
@@ -2913,7 +3008,9 @@
         }
 
         // Trigger input & change events for touched state and live preview update
-        ['residentName', 'residentAge', 'gender', 'newSource', 'admissionHospital', 'dischargeHospital', 'feeding', 'tubeSize', 'tubes', 'diagnosis', 'conditionNote', 'medications', 'medDays', 'followUp'].forEach(id => {
+        const triggerIds = ['residentName', 'residentAge', 'newSource', 'admissionHospital', 'dischargeHospital', 'feeding', 'tubeSize', 'tubes', 'diagnosis', 'conditionNote', 'medications', 'medDays', 'followUp', ...gcsFilledIds];
+        if (genderFilled) triggerIds.push('gender');
+        triggerIds.forEach(id => {
           const el = $(id);
           if (el && el.value) {
             state.touchedFields.add(id);
@@ -3833,11 +3930,11 @@ ${state.lastRecord}`;
 【離題防呆機制：內容跳出太遠可斟酌不用帶入】：
 若所提供之檔案圖片或文字內容完全沒有口服藥物資訊、或內容跳出太遠（例如純為抽血報告、餐點菜單、收據明細或非藥物文件），AI 請發揮臨床審查智慧，【斟酌切勿強行帶入】，medications 請直接填「無」，medDays 請直接填 ""，絕對不可將非藥物內容強行帶入。
 
-【口服藥內容排版與科別分組規範（絕對不用數字條列式）】：
-1. 同一醫院、同一科別的多種藥物，以頓號「、」相隔。
-2. 不同醫院或不同科別的藥物群組，必須以全形分號「；」相隔；每組都以「醫院名稱 科別：」開頭。
-3. 範例：成大醫院 心臟內科：Bokey 100mg 1顆 PO QD、Madopar 250mg 半顆 PO TID；成大醫院 神經內科：Levodopa 100mg 1顆 PO TID。
-4. 原始資料沒有可確認的醫院或科別時，不可臆測群組，直接依序列出藥名、規格劑量、顆粒數/劑量單位、途徑與頻次即可。
+【口服藥內容排版、科別與來源（出院用藥／自備藥）分組規範（絕對不用數字條列式）】：
+1. 同一醫院、同一科別、同一來源性質（出院用藥／自備藥）的多種藥物，以頓號「、」相隔。
+2. 不同醫院、不同科別或不同來源性質（例如同時有出院用藥與自備藥）的藥物群組，必須以全形分號「；」相隔。
+3. 【務必清楚標註科別與用藥性質（出院用藥／自備藥）】：若原始資料有明確記載所屬之「醫院／科別」及／或「出院用藥（出院帶藥）」、「自備藥（家屬自備／原有處方）」等資訊，請清楚標註於該組開頭。範例：成大醫院 心臟內科 出院用藥：Bokey 100mg 1顆 PO QD、Madopar 250mg 半顆 PO TID；神經內科 自備藥：Levodopa 100mg 1顆 PO TID。
+4. 若只明確出現部分資訊（如僅標示「出院用藥」或「自備藥」或僅有科別），就僅標註有明確記載之項目；原始資料完全沒有可確認的醫院、科別或來源性質時，不可臆測群組，直接依序列出藥名、規格劑量、顆粒數/劑量單位、途徑與頻次即可。
 
 【用藥核心要素與各劑型（膠囊、顆粒錠劑、水劑藥水、粉劑散劑）精準書寫規範】：
 1. 每種藥物必須清楚包含：【藥名】、【規格劑量】、【每次劑量與單位】、【使用途徑（PO/SL等）】、【時間頻率（QD/BID/TID/QID/QHS/PRN等）】。

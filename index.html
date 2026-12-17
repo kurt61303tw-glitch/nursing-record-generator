@@ -1614,7 +1614,7 @@
     $('wordBtn').addEventListener('click',()=>{ if(!state.lastRecord)return; const c=common(); const html=`<!doctype html><html><head><meta charset="utf-8"><title>${escapeHtml(c.name)}護理紀錄</title><style>body,h1,p{text-align:left}p{white-space:pre-wrap}</style></head><body><h1>${state.mode==='new'?'新入住':'出院'}護理紀錄</h1><p>${escapeHtml(state.lastRecord).replace(/\n/g,'<br>')}</p></body></html>`; const safeFilePart=value=>String(value||'未填').replace(/\//g,'／').replace(/:/g,'：').replace(/[\\*?"<>|]/g,'-').replace(/\s+/g,' ').trim(); const blob=new Blob(['\ufeff',html],{type:'application/msword'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`${safeFilePart(c.name||'住民')} ${safeFilePart(c.dateTime)} 護理紀錄.doc`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); });
     const updateTubeDateMode=prefix=>{ const end=$( `${prefix}End` ); if(!end) return; const single=text(`${prefix}Mode`)==='single'; end.hidden=single; end.disabled=single; };
     ['tubeDate','tubesDate','otherTubesDate'].forEach(prefix=>{ $(`${prefix}Mode`).addEventListener('change',()=>updateTubeDateMode(prefix)); updateTubeDateMode(prefix); });
-    const setCurrentRecordDateTime=()=>{ const now=new Date(); const val=`${now.getFullYear()-1911}/${pad2(now.getMonth()+1)}/${pad2(now.getDate())} ${pad2(now.getHours())}:${pad2(now.getMinutes())}`; $('recordDateTime').value=val; $('recordDateTime').setAttribute('value',val); }; const now=new Date(),todayIso=`${now.getFullYear()}-${pad2(now.getMonth()+1)}-${pad2(now.getDate())}`; const setVersionDate=()=>{ const version=$('appVersion'); if(!version) return; const value='115/12/17'; version.textContent=`版本日期：115/12/17｜新增 AI 代入完成時跳出提示實際使用之 Gemini 模型名稱`; version.setAttribute('aria-label','版本日期：115年12月17日，新增 AI 代入完成時跳出提示實際使用之 Gemini 模型名稱'); }; setCurrentRecordDateTime(); setVersionDate(); ['tubeDateStart','tubeDateEnd','tubesDateStart','tubesDateEnd','otherTubesDateStart','otherTubesDateEnd'].forEach(id=>$(id).value=todayIso);
+    const setCurrentRecordDateTime=()=>{ const now=new Date(); const val=`${now.getFullYear()-1911}/${pad2(now.getMonth()+1)}/${pad2(now.getDate())} ${pad2(now.getHours())}:${pad2(now.getMinutes())}`; $('recordDateTime').value=val; $('recordDateTime').setAttribute('value',val); }; const now=new Date(),todayIso=`${now.getFullYear()}-${pad2(now.getMonth()+1)}-${pad2(now.getDate())}`; const setVersionDate=()=>{ const version=$('appVersion'); if(!version) return; const value='115/12/17'; version.textContent=`版本日期：115/12/17｜新增測試連線與 AI 代入時顯示最新自動帶入之 Gemini 模型名稱`; version.setAttribute('aria-label','版本日期：115年12月17日，新增測試連線與 AI 代入時顯示最新自動帶入之 Gemini 模型名稱'); }; setCurrentRecordDateTime(); setVersionDate(); ['tubeDateStart','tubeDateEnd','tubesDateStart','tubesDateEnd','otherTubesDateStart','otherTubesDateEnd'].forEach(id=>$(id).value=todayIso);
     const music=$('backgroundMusic'),musicToggle=$('musicToggle'),musicPrev=$('musicPrev'),musicNext=$('musicNext'),musicVolume=$('musicVolume'),musicProgress=$('musicProgress'),musicTime=$('musicTime'),musicTrack=$('musicTrack'),musicRepeat=$('musicRepeat'),musicPlayPause=$('musicPlayPause');
     const musicLibraries={
       japanese:{label:'日語',tracks:[{title:'Believe',src:'assets/audio/japanese/Believe.mp3'},{title:'brave heart',src:'assets/audio/japanese/brave heart.mp3'},{title:'Dan Dan Kokoro Hikareteku',src:'assets/audio/japanese/Dan Dan Kokoro Hikareteku.flac'},{title:'Every Little Thing - Time Goes By',src:'assets/audio/japanese/Every Little Thing - Time Goes By.mp3'},{title:'YOASOBI - 群青',src:'assets/audio/japanese/YOASOBI - 群青.flac'}]},
@@ -2032,7 +2032,7 @@
         if (resp.ok) {
           const data = await resp.json().catch(() => ({}));
           const count = (data.models || []).length;
-          return { ok: true, count };
+          const latestModel = window.pickLatestGeminiModelInfo ? window.pickLatestGeminiModelInfo(data.models || []) : ''; return { ok: true, count, latestModel };
         } else {
           const errData = await resp.json().catch(() => ({}));
           const msg = errData.error?.message || `HTTP ${resp.status} ${resp.statusText}`;
@@ -2083,7 +2083,7 @@
       try {
         const result = await verifyGeminiApiKey(val);
         if (result.ok) {
-          setAiKeyStatus('success', '連線驗證成功！此金鑰為 Google 官方合法有效金鑰，可正常使用。');
+          setAiKeyStatus('success', result.latestModel ? `連線驗證成功！將自動優先帶入最新模型：${result.latestModel}` : '連線驗證成功！此金鑰為 Google 官方合法有效金鑰，可正常使用。');
         } else {
           setAiKeyStatus('error', result.error);
         }
@@ -2119,7 +2119,7 @@
         aiState.apiKey = val;
         localStorage.setItem('nursing_gemini_api_key', val);
         updateAiKeyUI();
-        setAiKeyStatus('success', '連線驗證成功！金鑰已安全保存於本機。');
+        setAiKeyStatus('success', result.latestModel ? `連線驗證成功！金鑰已保存（優先模型：${result.latestModel}）。` : '連線驗證成功！金鑰已安全保存於本機。');
 
         setTimeout(() => {
           closeAiKeyDialog();
@@ -4173,32 +4173,63 @@ ${state.lastRecord}`;
       return record.replace(cleanOutput, manualOutput);
     };
 
-    $('appVersion').textContent='版本日期：115/12/17｜新增 AI 代入完成時跳出提示實際使用之 Gemini 模型名稱'; $('appVersion').setAttribute('aria-label','版本日期：115年12月17日，新增 AI 代入完成時跳出提示實際使用之 Gemini 模型名稱');
+    $('appVersion').textContent='版本日期：115/12/17｜新增測試連線與 AI 代入時顯示最新自動帶入之 Gemini 模型名稱'; $('appVersion').setAttribute('aria-label','版本日期：115年12月17日，新增測試連線與 AI 代入時顯示最新自動帶入之 Gemini 模型名稱');
   </script>
 <script>
-    /* === AI 代入模型即時提示彈出橫幅（零版面異動） === */
-    function showAiModelUsedNotice(modelId) {
+    /* === 最新模型偵測與 AI 代入模型即時提示（支援 Dialog Top-Layer，零版面異動） === */
+    window.pickLatestGeminiModelInfo = function(models) {
+      try {
+        const score = id => {
+          const m = String(id || '').toLowerCase().match(/^gemini-(\d+(?:\.\d+)?)(?:-(.+))?$/);
+          if (!m) return -1;
+          const ver = parseFloat(m[1]);
+          const suf = m[2] || '';
+          if (/(embedding|embed|imagen|image|veo|tts|audio|live|realtime|aqa|robotics|computer-use|deep-research|learnlm|whisper)/.test(suf)) return -1;
+          let tier = 50;
+          if (/^neon\b/.test(suf)) tier = 95;
+          else if (/^pro\b/.test(suf) && !/exp|001/.test(suf)) tier = 90;
+          else if (/^flash\b/.test(suf) && !/lite|8b/.test(suf)) tier = 88;
+          else if (/^hydrogen\b/.test(suf)) tier = 86;
+          else if (/^argon\b/.test(suf)) tier = 84;
+          else if (/^carbon\b/.test(suf)) tier = 82;
+          else if (/flash-lite/.test(suf)) tier = 60;
+          if (/preview|exp/.test(suf)) tier -= 5;
+          return ver * 1000 + tier;
+        };
+        const ranked = (models || [])
+          .filter(m => !m.supportedGenerationMethods || m.supportedGenerationMethods.includes('generateContent'))
+          .map(m => String(m.name || m || '').replace(/^models\//, ''))
+          .map(id => ({ id, s: score(id) }))
+          .filter(x => x.s > 0)
+          .sort((a, b) => b.s - a.s);
+        if (!ranked.length) return '';
+        const id = ranked[0].id;
+        const pretty = id.split('-').map(w => /^[a-z]/.test(w) ? w[0].toUpperCase() + w.slice(1) : w).join(' ');
+        return `${pretty} (${id})`;
+      } catch (e) { return ''; }
+    };
+
+    window.showAiModelUsedNotice = function showAiModelUsedNotice(modelId) {
       if (!modelId) return;
       try {
         const pretty = String(modelId).split('-').map(w => /^[a-z]/.test(w) ? w[0].toUpperCase() + w.slice(1) : w).join(' ');
-        let toast = document.getElementById('aiModelUsedToast');
-        if (!toast) {
-          toast = document.createElement('div');
-          toast.id = 'aiModelUsedToast';
-          toast.setAttribute('role', 'status');
-          toast.setAttribute('aria-live', 'polite');
-          toast.style.cssText = 'position:fixed;top:20px;right:20px;z-index:99999;max-width:min(460px,calc(100vw - 32px));padding:13px 18px;border-radius:14px;background:linear-gradient(135deg,#fffaf0 0%,#eef6f0 100%);border:2px solid #24483a;box-shadow:0 14px 36px rgba(23,50,39,.24);color:#173227;font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;font-size:16px;font-weight:750;line-height:1.5;display:flex;align-items:center;gap:12px;transition:opacity .25s ease;';
-          document.body.appendChild(toast);
-        }
+        const host = document.querySelector('dialog[open]') || document.body;
+        let old = document.getElementById('aiModelUsedToast');
+        if (old) old.remove();
+        const toast = document.createElement('div');
+        toast.id = 'aiModelUsedToast';
+        toast.setAttribute('role', 'status');
+        toast.setAttribute('aria-live', 'polite');
+        toast.style.cssText = 'position:fixed;top:20px;right:20px;z-index:2147483647;max-width:min(460px,calc(100vw - 32px));padding:13px 18px;border-radius:14px;background:linear-gradient(135deg,#fffaf0 0%,#eef6f0 100%);border:2px solid #24483a;box-shadow:0 14px 36px rgba(23,50,39,.28);color:#173227;font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;font-size:16px;font-weight:750;line-height:1.5;display:flex;align-items:center;gap:12px;transition:opacity .25s ease;';
         toast.innerHTML = `<span style="font-size:22px;line-height:1;flex:none">🤖</span><div style="flex:1;min-width:0"><div>本次 AI 代入使用模型：</div><div style="color:#b5441b;font-size:17px;font-weight:900">${pretty} <span style="font-size:13.5px;font-weight:600;color:#5e745f">(${String(modelId).replace(/[<>&"]/g,'')})</span></div></div><button type="button" aria-label="關閉提示" style="border:0;background:transparent;color:#6f756c;font-size:22px;line-height:1;cursor:pointer;padding:2px 6px">×</button>`;
+        host.appendChild(toast);
         toast.querySelector('button').onclick = () => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 250); };
-        toast.style.opacity = '1';
         clearTimeout(toast._hideTimer);
         toast._hideTimer = setTimeout(() => {
           if (toast && toast.parentNode) { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 260); }
         }, 9000);
       } catch (e) {}
-    }
+    };
 </script>
 </body>
 </html>

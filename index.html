@@ -810,7 +810,7 @@
 
             <details><summary class="guide-toggle">🗓️ 紀錄日期時間規範</summary><div class="guide-content"><p>所有日期與時間格式標準化規範：</p><ul><li><strong>斜線「/」為主要標準格式</strong>：民國年/MM/DD（例如 <code>115/09/15 14:30</code>），嚴格杜絕橫線「-」，符合台灣長照書寫規範。</li><li><strong>西元自動轉民國年</strong>：直接點擊日曆圖示或手動貼上西元年（如 2026/09/15），系統會全自動精準換算為民國年。</li></ul></div></details>
 
-            <details><summary class="guide-toggle">🚀 全域 AI 智慧輔助（出院病摘／回診單／管路留置單自動辨識與填表）</summary><div class="guide-content"><p>點擊頂端「✨ AI 智慧輔助（出院病摘／相關資料自動辨識）」按鈕，開啟全域辨識：</p><ul><li><strong>多元輸入與貼圖支援</strong>：支援拍照／上傳、拖曳或直接 <code>Ctrl+V</code> 貼上圖片（JPG、PNG、WebP、PDF；高畫質照片會自動壓縮），亦可同時貼上病歷文字交叉印證。</li><li><strong>確定內容自動帶入</strong>：文件中明確記載的項目（如姓名、年齡、性別、出院醫院、住院過程、出院診斷、管路、口服藥與回診資訊）會自動先帶入對應欄位。</li><li><strong>精準提醒不干擾</strong>：照片或檔案中完全沒出現的內容不會亂填也不會跳提醒；只有<strong>有出現但不確定</strong>（如字跡模糊、劑量或縮寫存疑、已提管路但缺關鍵規格日期）的項目，才會在待確認視窗提醒核對。</li><li><strong>多任務背景續跑</strong>：啟動分析後，即使關閉彈窗跳出，按鈕旁徽章會即時顯示百分比（<code>10%</code> → <code>45%</code> → <code>✓ 100%</code>），且可同時開啟其他欄位分析，互不干擾。</li></ul></div></details>
+            <details><summary class="guide-toggle">🚀 全域 AI 智慧輔助（出院病摘／回診單／管路留置單自動辨識與填表）</summary><div class="guide-content"><p>點擊頂端「✨ AI 智慧輔助（出院病摘／相關資料自動辨識）」按鈕，開啟全域辨識：</p><ul><li><strong>多元輸入與貼圖支援</strong>：支援拍照／上傳、拖曳或直接 <code>Ctrl+V</code> 貼上圖片（JPG、PNG、WebP、PDF；高畫質照片會自動壓縮），亦可同時貼上病歷文字交叉印證。</li><li><strong>確定內容自動帶入</strong>：文件中明確記載的項目（如姓名、年齡、性別、出院醫院、住院過程、出院診斷、管路、口服藥與回診資訊）會自動先帶入對應欄位。</li><li><strong>精準提醒不干擾</strong>：照片或檔案中完全沒出現的內容不會亂填也不會跳提醒；只有<strong>有出現但不確定</strong>（如字跡模糊、劑量或縮寫存疑、已提管路但缺關鍵規格日期）的項目，才會在待確認視窗提醒核對。</li><li><strong>多任務背景續跑</strong>：啟動分析後，即使關閉彈窗跳出，按鈕旁徽章會即時顯示百分比（<code>10%</code> → <code>45%</code> → <code>✓ 100%</code>），且可同時開啟其他欄位分析，互不干擾。</li><li><strong>最新 AI 模型自動優先帶入與備援</strong>：連線時會自動向 Google 偵測最新可用之 Gemini 模型並依版本號由新到舊優先帶入；若該模型暫時不可用或額度受限，將自動順延切換至下一個可用模型，確保辨識不中斷。</li></ul></div></details>
 
             <details><summary class="guide-toggle">✨ 各欄位專屬 AI 智慧提煉（交班故事連貫敘事、出院診斷含數值、用藥防呆）</summary><div class="guide-content"><p>在「病況描述／交班重點」、「疾病／病史」、「口服藥內容」欄位旁，均設有「✨ 專屬 AI」按鈕：</p><ul><li><strong>專屬運作保證</strong>：僅會分析並填入該單一目標欄位，與全域 AI 及其他表單欄位互不相通，絕不影響或覆寫其他欄位。</li><li><strong>病況描述／交班重點（無標題、不條列、故事化連貫敘事）</strong>：開頭<strong>絕對無「標題：」或「病況描述：」前綴</strong>；專注於臨床核心重點，<strong>不寫姓名年齡、不用條列式、不分段換行</strong>，融合成一篇通順流暢的連貫故事段落。</li><li><strong>疾病／病史（出院診斷呈現與檢驗數值保留）</strong>：若資料來源確定只有出院診斷，<strong>直接以「出院診斷：1. 2. 3.」呈現</strong>，不強行硬拆主要與過去病史；若有明確佐證區分才分流；<strong>若附有重要臨床檢驗數值（高血鈉 Na 156、低血鉀 K 2.8、Cr 3.2 等），絕對 100% 完整保留</strong>。</li><li><strong>專業名詞中英文規範（清爽不雜亂原則）</strong>：常見簡單疾病（如高血壓、糖尿病、骨折等）<strong>一律不附英文</strong>；少見特殊診斷（如 AMI、BPH、VVS、PEG 等）若 3 個不夠可<strong>視情況彈性增加</strong>，以幫助同仁學習臨床新知並保持紀錄整潔。</li><li><strong>離題防呆機制</strong>：若上傳內容與該欄位主題差距過大（如生活雜談），AI 將發揮臨床專業斟酌不予帶入。</li></ul></div></details>
 
@@ -1614,7 +1614,7 @@
     $('wordBtn').addEventListener('click',()=>{ if(!state.lastRecord)return; const c=common(); const html=`<!doctype html><html><head><meta charset="utf-8"><title>${escapeHtml(c.name)}護理紀錄</title><style>body,h1,p{text-align:left}p{white-space:pre-wrap}</style></head><body><h1>${state.mode==='new'?'新入住':'出院'}護理紀錄</h1><p>${escapeHtml(state.lastRecord).replace(/\n/g,'<br>')}</p></body></html>`; const safeFilePart=value=>String(value||'未填').replace(/\//g,'／').replace(/:/g,'：').replace(/[\\*?"<>|]/g,'-').replace(/\s+/g,' ').trim(); const blob=new Blob(['\ufeff',html],{type:'application/msword'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`${safeFilePart(c.name||'住民')} ${safeFilePart(c.dateTime)} 護理紀錄.doc`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); });
     const updateTubeDateMode=prefix=>{ const end=$( `${prefix}End` ); if(!end) return; const single=text(`${prefix}Mode`)==='single'; end.hidden=single; end.disabled=single; };
     ['tubeDate','tubesDate','otherTubesDate'].forEach(prefix=>{ $(`${prefix}Mode`).addEventListener('change',()=>updateTubeDateMode(prefix)); updateTubeDateMode(prefix); });
-    const setCurrentRecordDateTime=()=>{ const now=new Date(); const val=`${now.getFullYear()-1911}/${pad2(now.getMonth()+1)}/${pad2(now.getDate())} ${pad2(now.getHours())}:${pad2(now.getMinutes())}`; $('recordDateTime').value=val; $('recordDateTime').setAttribute('value',val); }; const now=new Date(),todayIso=`${now.getFullYear()}-${pad2(now.getMonth()+1)}-${pad2(now.getDate())}`; const setVersionDate=()=>{ const version=$('appVersion'); if(!version) return; const value='115/09/16'; version.textContent=`版本日期：${value}｜功能優化`; version.setAttribute('aria-label','版本日期：115年09月16日，功能優化'); }; setCurrentRecordDateTime(); setVersionDate(); ['tubeDateStart','tubeDateEnd','tubesDateStart','tubesDateEnd','otherTubesDateStart','otherTubesDateEnd'].forEach(id=>$(id).value=todayIso);
+    const setCurrentRecordDateTime=()=>{ const now=new Date(); const val=`${now.getFullYear()-1911}/${pad2(now.getMonth()+1)}/${pad2(now.getDate())} ${pad2(now.getHours())}:${pad2(now.getMinutes())}`; $('recordDateTime').value=val; $('recordDateTime').setAttribute('value',val); }; const now=new Date(),todayIso=`${now.getFullYear()}-${pad2(now.getMonth()+1)}-${pad2(now.getDate())}`; const setVersionDate=()=>{ const version=$('appVersion'); if(!version) return; const value='115/12/17'; version.textContent=`版本日期：${value}｜功能優化`; version.setAttribute('aria-label','版本日期：115年12月17日，功能優化'); }; setCurrentRecordDateTime(); setVersionDate(); ['tubeDateStart','tubeDateEnd','tubesDateStart','tubesDateEnd','otherTubesDateStart','otherTubesDateEnd'].forEach(id=>$(id).value=todayIso);
     const music=$('backgroundMusic'),musicToggle=$('musicToggle'),musicPrev=$('musicPrev'),musicNext=$('musicNext'),musicVolume=$('musicVolume'),musicProgress=$('musicProgress'),musicTime=$('musicTime'),musicTrack=$('musicTrack'),musicRepeat=$('musicRepeat'),musicPlayPause=$('musicPlayPause');
     const musicLibraries={
       japanese:{label:'日語',tracks:[{title:'Believe',src:'assets/audio/japanese/Believe.mp3'},{title:'brave heart',src:'assets/audio/japanese/brave heart.mp3'},{title:'Dan Dan Kokoro Hikareteku',src:'assets/audio/japanese/Dan Dan Kokoro Hikareteku.flac'},{title:'Every Little Thing - Time Goes By',src:'assets/audio/japanese/Every Little Thing - Time Goes By.mp3'},{title:'YOASOBI - 群青',src:'assets/audio/japanese/YOASOBI - 群青.flac'}]},
@@ -2471,17 +2471,35 @@
       return '';
     }
 
-    // Shared Gemini API Caller
+    // Shared Gemini API Caller（未來出新模型自動依版本號優先帶入，若不可用則自動順延下一個）
     async function callGeminiApi(parts, apiKey, { isJson = true } = {}) {
-      const preferredModels = ['gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.0-flash', 'gemini-2.5-flash-lite'];
-      let candidateModels = [...preferredModels];
+      const fallbackModels = ['gemini-flash-latest', 'gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-2.0-flash', 'gemini-2.5-flash-lite'];
+      let candidateModels = [...fallbackModels];
 
       const isUsableTextVisionModel = name => {
         const lower = String(name || '').toLowerCase();
         if (!lower.startsWith('gemini-')) return false;
         // 排除語音 TTS、原生音訊、純生圖、影片、嵌入、即時串流等不適用於病歷文字/圖片 JSON 辨識之模型
-        if (/(tts|audio|image|imagen|veo|embedding|aqa|live|robotics|computer-use|learnlm)/i.test(lower)) return false;
+        if (/(tts|audio|image|imagen|veo|embedding|embed|aqa|live|realtime|whisper|robotics|computer-use|learnlm)/i.test(lower)) return false;
         return true;
+      };
+
+      const scoreGeminiModel = name => {
+        const lower = String(name || '').toLowerCase();
+        if (!isUsableTextVisionModel(lower)) return -9999;
+        if (lower === 'gemini-flash-latest') return 2700;
+        if (lower === 'gemini-pro-latest') return 2550;
+        const verMatch = lower.match(/^gemini-(\d+(?:\.\d+)?)/);
+        const ver = verMatch ? parseFloat(verMatch[1]) : 1.0;
+        let score = Math.round(ver * 1000);
+        if (lower.includes('flash')) {
+          score += (lower.includes('lite') || lower.includes('8b')) ? 300 : 600;
+        } else if (lower.includes('pro')) {
+          score += 450;
+        }
+        if (!lower.includes('preview') && !lower.includes('exp')) score += 40;
+        if (lower.endsWith('-latest') || lower.endsWith('-001')) score += 20;
+        return score;
       };
 
       try {
@@ -2492,14 +2510,11 @@
           const available = (listData.models || [])
             .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
             .map(m => m.name.replace(/^models\//, ''))
-            .filter(isUsableTextVisionModel);
+            .filter(isUsableTextVisionModel)
+            .sort((a, b) => scoreGeminiModel(b) - scoreGeminiModel(a));
 
           if (available.length) {
-            const availableSet = new Set(available);
-            const preferredAvailable = preferredModels.filter(m => availableSet.has(m));
-            const otherFlash = available.filter(m => m.includes('flash') && !preferredAvailable.includes(m));
-            const otherModels = available.filter(m => !m.includes('flash') && !preferredAvailable.includes(m));
-            candidateModels = [...new Set([...preferredAvailable, ...otherFlash, ...otherModels])].slice(0, 6);
+            candidateModels = [...new Set([...available, ...fallbackModels])].slice(0, 8);
           }
         }
       } catch (e) {
@@ -4059,7 +4074,7 @@ ${state.lastRecord}`;
       return record.replace(cleanOutput, manualOutput);
     };
 
-    $('appVersion').textContent='版本日期：115/12/16｜功能優化'; $('appVersion').setAttribute('aria-label','版本日期：115年12月16日，功能優化');
+    $('appVersion').textContent='版本日期：115/12/17｜功能優化'; $('appVersion').setAttribute('aria-label','版本日期：115年12月17日，功能優化');
   </script>
 </body>
 </html>

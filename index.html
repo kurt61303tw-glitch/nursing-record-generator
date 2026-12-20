@@ -1614,7 +1614,7 @@
     $('wordBtn').addEventListener('click',()=>{ if(!state.lastRecord)return; const c=common(); const html=`<!doctype html><html><head><meta charset="utf-8"><title>${escapeHtml(c.name)}護理紀錄</title><style>body,h1,p{text-align:left}p{white-space:pre-wrap}</style></head><body><h1>${state.mode==='new'?'新入住':'出院'}護理紀錄</h1><p>${escapeHtml(state.lastRecord).replace(/\n/g,'<br>')}</p></body></html>`; const safeFilePart=value=>String(value||'未填').replace(/\//g,'／').replace(/:/g,'：').replace(/[\\*?"<>|]/g,'-').replace(/\s+/g,' ').trim(); const blob=new Blob(['\ufeff',html],{type:'application/msword'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`${safeFilePart(c.name||'住民')} ${safeFilePart(c.dateTime)} 護理紀錄.doc`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); });
     const updateTubeDateMode=prefix=>{ const end=$( `${prefix}End` ); if(!end) return; const single=text(`${prefix}Mode`)==='single'; end.hidden=single; end.disabled=single; };
     ['tubeDate','tubesDate','otherTubesDate'].forEach(prefix=>{ $(`${prefix}Mode`).addEventListener('change',()=>updateTubeDateMode(prefix)); updateTubeDateMode(prefix); });
-    const setCurrentRecordDateTime=()=>{ const now=new Date(); const val=`${now.getFullYear()-1911}/${pad2(now.getMonth()+1)}/${pad2(now.getDate())} ${pad2(now.getHours())}:${pad2(now.getMinutes())}`; $('recordDateTime').value=val; $('recordDateTime').setAttribute('value',val); }; const now=new Date(),todayIso=`${now.getFullYear()}-${pad2(now.getMonth()+1)}-${pad2(now.getDate())}`; const setVersionDate=()=>{ const version=$('appVersion'); if(!version) return; const value='115/12/17'; version.textContent=`版本日期：115/12/17｜AI 代入完成後於頁面上方置中常駐顯示使用之 Gemini 模型名稱（手動關閉）與測試連線模型顯示`; version.setAttribute('aria-label','版本日期：115年12月17日，AI 代入完成後於頁面上方置中常駐顯示使用之 Gemini 模型名稱（手動關閉）與測試連線模型顯示'); }; setCurrentRecordDateTime(); setVersionDate(); ['tubeDateStart','tubeDateEnd','tubesDateStart','tubesDateEnd','otherTubesDateStart','otherTubesDateEnd'].forEach(id=>$(id).value=todayIso);
+    const setCurrentRecordDateTime=()=>{ const now=new Date(); const val=`${now.getFullYear()-1911}/${pad2(now.getMonth()+1)}/${pad2(now.getDate())} ${pad2(now.getHours())}:${pad2(now.getMinutes())}`; $('recordDateTime').value=val; $('recordDateTime').setAttribute('value',val); }; const now=new Date(),todayIso=`${now.getFullYear()}-${pad2(now.getMonth()+1)}-${pad2(now.getDate())}`; const setVersionDate=()=>{ const version=$('appVersion'); if(!version) return; const value='115/12/20'; version.textContent=`版本日期：115/12/20｜升級 AI 模型排序為嚴格最新世代優先（Gemini 4.0／未來 5.0・6.0 優先於舊版），保留上方置中模型常駐顯示`; version.setAttribute('aria-label','版本日期：115年12月20日，升級 AI 模型排序為嚴格最新世代優先（Gemini 4.0／未來 5.0・6.0 優先於舊版），保留上方置中模型常駐顯示'); }; setCurrentRecordDateTime(); setVersionDate(); ['tubeDateStart','tubeDateEnd','tubesDateStart','tubesDateEnd','otherTubesDateStart','otherTubesDateEnd'].forEach(id=>$(id).value=todayIso);
     const music=$('backgroundMusic'),musicToggle=$('musicToggle'),musicPrev=$('musicPrev'),musicNext=$('musicNext'),musicVolume=$('musicVolume'),musicProgress=$('musicProgress'),musicTime=$('musicTime'),musicTrack=$('musicTrack'),musicRepeat=$('musicRepeat'),musicPlayPause=$('musicPlayPause');
     const musicLibraries={
       japanese:{label:'日語',tracks:[{title:'Believe',src:'assets/audio/japanese/Believe.mp3'},{title:'brave heart',src:'assets/audio/japanese/brave heart.mp3'},{title:'Dan Dan Kokoro Hikareteku',src:'assets/audio/japanese/Dan Dan Kokoro Hikareteku.flac'},{title:'Every Little Thing - Time Goes By',src:'assets/audio/japanese/Every Little Thing - Time Goes By.mp3'},{title:'YOASOBI - 群青',src:'assets/audio/japanese/YOASOBI - 群青.flac'}]},
@@ -2514,7 +2514,7 @@
             .sort((a, b) => scoreGeminiModel(b) - scoreGeminiModel(a));
 
           if (available.length) {
-            candidateModels = [...new Set([...available, ...fallbackModels])].slice(0, 8);
+            candidateModels = (window.sortGeminiModelsLatestFirst ? window.sortGeminiModelsLatestFirst([...available, ...fallbackModels]) : [...new Set([...available, ...fallbackModels])]).slice(0, 8);
           }
         }
       } catch (e) {
@@ -4173,10 +4173,37 @@ ${state.lastRecord}`;
       return record.replace(cleanOutput, manualOutput);
     };
 
-    $('appVersion').textContent='版本日期：115/12/17｜AI 代入完成後於頁面上方置中常駐顯示使用之 Gemini 模型名稱（手動關閉）與測試連線模型顯示'; $('appVersion').setAttribute('aria-label','版本日期：115年12月17日，AI 代入完成後於頁面上方置中常駐顯示使用之 Gemini 模型名稱（手動關閉）與測試連線模型顯示');
+    $('appVersion').textContent='版本日期：115/12/20｜升級 AI 模型排序為嚴格最新世代優先（Gemini 4.0／未來 5.0・6.0 優先於舊版），保留上方置中模型常駐顯示'; $('appVersion').setAttribute('aria-label','版本日期：115年12月20日，升級 AI 模型排序為嚴格最新世代優先（Gemini 4.0／未來 5.0・6.0 優先於舊版），保留上方置中模型常駐顯示');
   </script>
 <script>
     /* === 最新模型偵測與 AI 代入模型即時提示（支援 Dialog Top-Layer，零版面異動） === */
+    window.sortGeminiModelsLatestFirst = function(modelList) {
+      try {
+        const list = Array.isArray(modelList) ? [...new Set(modelList.filter(Boolean))] : [];
+        if (!list.length) return list;
+        const score = id => {
+          const lower = String(id || '').toLowerCase();
+          if (/(embedding|embed|imagen|image|veo|tts|audio|live|realtime|aqa|robotics|computer-use|deep-research|learnlm|whisper)/.test(lower)) return -1;
+          const m = lower.match(/^gemini-(\d+(?:\.\d+)?)(?:-(.+))?$/);
+          if (!m) return lower === 'gemini-flash-latest' ? 1500 : (lower === 'gemini-pro-latest' ? 1400 : 100);
+          const ver = parseFloat(m[1]);
+          const suf = m[2] || '';
+          let tier = 50;
+          if (/^neon\b/.test(suf)) tier = 95;
+          else if (/^pro\b/.test(suf) && !/exp|001/.test(suf)) tier = 90;
+          else if (/^flash\b/.test(suf) && !/lite|8b/.test(suf)) tier = 88;
+          else if (/^hydrogen\b/.test(suf)) tier = 86;
+          else if (/^argon\b/.test(suf)) tier = 84;
+          else if (/^carbon\b/.test(suf)) tier = 82;
+          else if (/flash-lite/.test(suf)) tier = 60;
+          if (/preview|exp/.test(suf)) tier -= 5;
+          return ver * 1000 + tier;
+        };
+        const scored = list.map(id => ({ id, s: score(id) })).filter(x => x.s > 0).sort((a, b) => b.s - a.s).map(x => x.id);
+        return scored.length ? scored : list;
+      } catch (e) { return modelList; }
+    };
+
     window.pickLatestGeminiModelInfo = function(models) {
       try {
         const score = id => {

@@ -1614,7 +1614,7 @@
     $('wordBtn').addEventListener('click',()=>{ if(!state.lastRecord)return; const c=common(); const html=`<!doctype html><html><head><meta charset="utf-8"><title>${escapeHtml(c.name)}護理紀錄</title><style>body,h1,p{text-align:left}p{white-space:pre-wrap}</style></head><body><h1>${state.mode==='new'?'新入住':'出院'}護理紀錄</h1><p>${escapeHtml(state.lastRecord).replace(/\n/g,'<br>')}</p></body></html>`; const safeFilePart=value=>String(value||'未填').replace(/\//g,'／').replace(/:/g,'：').replace(/[\\*?"<>|]/g,'-').replace(/\s+/g,' ').trim(); const blob=new Blob(['\ufeff',html],{type:'application/msword'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`${safeFilePart(c.name||'住民')} ${safeFilePart(c.dateTime)} 護理紀錄.doc`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); });
     const updateTubeDateMode=prefix=>{ const end=$( `${prefix}End` ); if(!end) return; const single=text(`${prefix}Mode`)==='single'; end.hidden=single; end.disabled=single; };
     ['tubeDate','tubesDate','otherTubesDate'].forEach(prefix=>{ $(`${prefix}Mode`).addEventListener('change',()=>updateTubeDateMode(prefix)); updateTubeDateMode(prefix); });
-    const setCurrentRecordDateTime=()=>{ const now=new Date(); const val=`${now.getFullYear()-1911}/${pad2(now.getMonth()+1)}/${pad2(now.getDate())} ${pad2(now.getHours())}:${pad2(now.getMinutes())}`; $('recordDateTime').value=val; $('recordDateTime').setAttribute('value',val); }; const now=new Date(),todayIso=`${now.getFullYear()}-${pad2(now.getMonth()+1)}-${pad2(now.getDate())}`; const setVersionDate=()=>{ const version=$('appVersion'); if(!version) return; const value='115/12/20'; version.textContent=`版本日期：115/12/20｜升級 AI 模型排序為嚴格最新世代優先（Gemini 4.0／未來 5.0・6.0 優先於舊版），保留上方置中模型常駐顯示`; version.setAttribute('aria-label','版本日期：115年12月20日，升級 AI 模型排序為嚴格最新世代優先（Gemini 4.0／未來 5.0・6.0 優先於舊版），保留上方置中模型常駐顯示'); }; setCurrentRecordDateTime(); setVersionDate(); ['tubeDateStart','tubeDateEnd','tubesDateStart','tubesDateEnd','otherTubesDateStart','otherTubesDateEnd'].forEach(id=>$(id).value=todayIso);
+    const setCurrentRecordDateTime=()=>{ const now=new Date(); const val=`${now.getFullYear()-1911}/${pad2(now.getMonth()+1)}/${pad2(now.getDate())} ${pad2(now.getHours())}:${pad2(now.getMinutes())}`; $('recordDateTime').value=val; $('recordDateTime').setAttribute('value',val); }; const now=new Date(),todayIso=`${now.getFullYear()}-${pad2(now.getMonth()+1)}-${pad2(now.getDate())}`; const setVersionDate=()=>{ const version=$('appVersion'); if(!version) return; const value='115/12/22'; version.textContent=`版本日期：115/12/22｜修復 AI 帶入與多重管路／陣列漏填，新增意識、皮膚、進食與 DNR 明確記載自動帶入`; version.setAttribute('aria-label','版本日期：115年12月22日，修復 AI 帶入與多重管路／陣列漏填，新增意識、皮膚、進食與 DNR 明確記載自動帶入'); }; setCurrentRecordDateTime(); setVersionDate(); ['tubeDateStart','tubeDateEnd','tubesDateStart','tubesDateEnd','otherTubesDateStart','otherTubesDateEnd'].forEach(id=>$(id).value=todayIso);
     const music=$('backgroundMusic'),musicToggle=$('musicToggle'),musicPrev=$('musicPrev'),musicNext=$('musicNext'),musicVolume=$('musicVolume'),musicProgress=$('musicProgress'),musicTime=$('musicTime'),musicTrack=$('musicTrack'),musicRepeat=$('musicRepeat'),musicPlayPause=$('musicPlayPause');
     const musicLibraries={
       japanese:{label:'日語',tracks:[{title:'Believe',src:'assets/audio/japanese/Believe.mp3'},{title:'brave heart',src:'assets/audio/japanese/brave heart.mp3'},{title:'Dan Dan Kokoro Hikareteku',src:'assets/audio/japanese/Dan Dan Kokoro Hikareteku.flac'},{title:'Every Little Thing - Time Goes By',src:'assets/audio/japanese/Every Little Thing - Time Goes By.mp3'},{title:'YOASOBI - 群青',src:'assets/audio/japanese/YOASOBI - 群青.flac'}]},
@@ -1683,7 +1683,7 @@
       if(quick) quick.innerHTML='<div class="guide-quick-start-head"><div class="guide-qs-badge">🚀 快速開始</div><div class="guide-qs-subtitle">4 個簡單步驟，輕鬆產出合規護理紀錄</div></div><div class="guide-steps-grid"><div class="guide-step-card"><div class="guide-step-card-head"><span class="guide-step-num">步驟 1</span><strong class="guide-step-title">選擇紀錄類型</strong></div><p class="guide-step-text">切換選擇<strong>「新入住紀錄」</strong>或<strong>「出院紀錄」</strong>，表單將自動套用對應的護理評估架構。</p></div><div class="guide-step-card"><div class="guide-step-card-head"><span class="guide-step-num">步驟 2</span><strong class="guide-step-title">AI 智慧輔助 <span class="guide-badge-opt">選用</span></strong></div><p class="guide-step-text">可上傳出院病摘、回診單或貼上病歷文字；<span class="guide-hl-note">按下「AI 分析」後，資料才會安全傳送至您設定的 AI 服務</span>。</p></div><div class="guide-step-card"><div class="guide-step-card-head"><span class="guide-step-num">步驟 3</span><strong class="guide-step-title">檢視與填寫欄位</strong></div><p class="guide-step-text">依序填寫或檢視左側表單；標示紅色 <span class="required" style="font-weight:900;">*</span> 之項目為機構評鑑核心必填欄位。</p></div><div class="guide-step-card"><div class="guide-step-card-head"><span class="guide-step-num">步驟 4</span><strong class="guide-step-title">雙重覆核與確認完整性</strong></div><p class="guide-step-text">AI 結果與右側護理紀錄<span class="guide-hl-warn">均須由填寫人員逐項核對</span>，確認無誤後再按下<strong>「確認護理紀錄有無完整性」</strong>。</p></div></div>';
       setEntry('基本操作與必填欄位','📖 基本操作與必填欄位','<p>左側欄位完成後，右側護理紀錄會即時更新。紅色 <span class="required">*</span> 為必填欄位；標示「選填」的內容可依實際情形留白。</p><p class="guide-tip">按下「確認護理紀錄有無完整性」後，系統會標示未完成的必填欄位；請由填寫人員核對是否符合機構表單規範。</p>');
       setEntry('紀錄日期時間','🗓️ 紀錄日期時間','<p>可直接輸入民國年格式，例如 <kbd>115/09/16 14:30</kbd>，也可按日曆圖示選取日期與時間。</p><p class="guide-tip">系統會協助統一常見日期分隔格式；送出前仍請核對民國年、月份、日期與時間是否正確。</p>');
-      setEntry('全域 AI 智慧輔助','🚀 AI 智慧輔助：使用與人工覆核','<p>按下分析後，上傳的文件或貼上的文字才會傳送至您設定的 AI 服務進行處理。請只使用本次紀錄所需資料，並依機構個資規範處理。</p><ul><li><strong>多元輸入與直接貼圖</strong>：可拍照／上傳、拖曳或直接按 <kbd>Ctrl+V</kbd> 貼上出院病摘、處方箋、回診單、管路單圖片（高畫質照片會自動壓縮），亦可同時貼上電子病歷文字。</li><li><strong>確定內容自動先帶入</strong>：文件中明確記載的資料（如姓名、年齡、性別、出院醫院、住院過程、診斷、管路、口服藥與回診日期）會自動先填入表單。</li><li><strong>有出現但不確定才跳視窗提醒</strong>：檔案中完全沒出現的項目會直接留白、不額外提醒；只有文件裡<strong>有出現但模糊、劑量或縮寫存疑</strong>的內容，才會在待確認視窗列出請您雙重核對。</li><li><strong>人工覆核原則</strong>：辨識結果僅供整理參考，請依原始文件、實際評估、醫囑、個別照護計畫與機構 SOP 逐項確認後再採用或修正。</li></ul>');
+      setEntry('全域 AI 智慧輔助','🚀 AI 智慧輔助：使用與人工覆核','<p>按下分析後，上傳的文件或貼上的文字才會傳送至您設定的 AI 服務進行處理。請只使用本次紀錄所需資料，並依機構個資規範處理。</p><ul><li><strong>多元輸入與直接貼圖</strong>：可拍照／上傳、拖曳或直接按 <kbd>Ctrl+V</kbd> 貼上出院病摘、處方箋、回診單、管路單圖片（高畫質照片會自動壓縮），亦可同時貼上電子病歷文字。</li><li><strong>確定內容自動先帶入</strong>：文件中明確記載的資料（如姓名、年齡、性別、出院醫院、意識狀態、GCS、皮膚狀況、進食方式與飲食型態、DNR 意願、住院過程、診斷、多重管路、口服藥與回診日期）會自動先填入表單；文件未明確記載的項目一律留白、不猜測。</li><li><strong>有出現但不確定才跳視窗提醒</strong>：檔案中完全沒出現的項目會直接留白、不額外提醒；只有文件裡<strong>有出現但模糊、劑量或縮寫存疑</strong>的內容，才會在待確認視窗列出請您雙重核對。</li><li><strong>人工覆核原則</strong>：辨識結果僅供整理參考，請依原始文件、實際評估、醫囑、個別照護計畫與機構 SOP 逐項確認後再採用或修正。</li></ul>');
       setEntry('各欄位專屬 AI','✨ 各欄位專屬 AI 智慧整理','<p>「病況描述／交班重點」、「疾病／病史」與「口服藥內容」可個別使用 AI 整理。</p><ul><li>系統原則上只處理目前指定欄位；送出前請確認內容範圍，完成後請核對是否有遺漏、誤植或不符合原始資料之處。</li><li>整理結果應維持客觀、可追溯；姓名、檢驗值、管路、藥品、診斷與處置等資料均須回到原始文件確認。</li><li>若上傳內容與欄位主題不相符，請改用人工填寫或重新提供適當資料。</li></ul>');
       setEntry('口服藥內容','💊 口服藥內容與天數','<p>用藥內容請以處方、藥袋或醫囑為準。系統若協助辨識，僅用於整理，不取代給藥核對。</p><ul><li>可依醫院與科別分組，保留醫院科別名稱（不加【】符號，直接以文字銜接如：成大醫院 心臟內科 Bokey 100mg...），各藥物間以頓號「、」相隔。</li><li>完整保留藥名、劑型（顆、半顆、水劑ml、散劑包）、規格、劑量、途徑、頻次及必要天數。</li><li>系統會嘗試分辨開立天數與發放總數；請由護理人員依原始資料再次核對。</li><li>水劑、粉劑、吸入劑、貼片與胰島素等單位，請依實際醫囑確認後填寫。</li></ul>');
       setEntry('完整護理紀錄「✨ 整理優化內容」','📝 完整護理紀錄「✨ 整理優化內容」','<p>此功能用於協助調整語句順暢與全形標點，並套用長照標準排版架構。</p><ul><li><strong>開頭前三行緊密相連不留空行：</strong>最上方「護理焦點：...」、「紀錄日期時間：...」、「住民姓名：...」三行緊密相連無空行輸出。</li><li><strong>大區塊空行間隔（雙換行）：</strong>基本評估、病況歷程故事、出院診斷清單、口服藥物、回診安排與結論處置等各大區塊間，維持空一行層次分明排版。</li><li><strong>客觀數據完全保留：</strong>姓名、生命徵象、GCS、肌力、檢驗值、管路、藥品等數據皆原始維持，優化後仍須由填寫人員核對確認。</li><li>「重新優化」可即時產生另一份建議版本，隨時彈性調整。</li></ul>');
@@ -2741,18 +2741,33 @@
   * gcsVerbal：僅限 "V5"、"V4"、"V3"、"V2"、"V1"、"VT"、"VE"、"VA"（氣切無法發聲填 "VT"、插管無法發聲填 "VE"、失語症填 "VA"；無明確記載填 ""）。
   * gcsMotor：僅限 "M6"、"M5"、"M4"、"M3"、"M2"、"M1"（無明確記載填 ""）。
   * 安全原則：若僅寫總分「GCS 15分 / GCS: 15」（唯一對應 E4/V5/M6）或「GCS 3分 / GCS: 3」（唯一對應 E1/V1/M1）可對應填入；若僅寫其他總分（如 GCS 10 分）而無 E/V/M 分項，絕對不可自行猜測拆項，三欄皆填空字串 ""。若文件未提及 GCS，三欄皆填 "" 且不列入 uncertainties。
+- 意識狀態 (consciousness)：僅在文件**明確記載**意識狀況時填寫，優先對應以下選項之一："清醒"（如意識清楚／清醒／alert／clear）、"嗜睡"（drowsy／lethargic）、"混亂"（confused／譫妄／delirium）、"昏睡"（somnolent／stuporous）、"木僵"（stupor）、"半昏迷"（semicoma）、"植物人"（vegetative）；若有其他明確意識描述可填原文。**若文件未明確提及意識狀態，一律填空字串 ""，絕對不可猜測，也不可列入 uncertainties。**
+- 皮膚完整性 (skin, skinDefect)：僅在文件**明確記載**皮膚狀況、傷口或壓傷時填寫：
+  * skin 僅限填 "完整"、"缺損"、"其他" 或 ""：明確記載「皮膚完整／無傷口／無壓傷／skin intact」才填 "完整"；明確記載有傷口、壓傷（壓瘡／褥瘡）、破皮、潰瘍、手術傷口、擦傷等填 "缺損"；有其他明確皮膚異常描述（如大面積皮疹、瘀青、紅腫未破皮）填 "其他"。
+  * skinDefect：當 skin 為 "缺損" 或 "其他" 時，簡潔填入明確記載之部位、分級與情形（例如：「薦骨二級壓傷 2x3cm」、「右髖手術傷口縫合中」）；否則填 ""。
+  * **若文件完全未提及皮膚狀況，skin 與 skinDefect 皆必須填空字串 ""，絕對不可自行預設為「完整」，也不可列入 uncertainties！**
+- 進食方式與飲食型態 (feeding, diet, dietNote)：僅在文件**明確記載**進食方式或飲食醫囑時填寫：
+  * feeding 僅限填 "由口進食"、"留置鼻胃管（NG tube）"、"留置胃造口管（PEG tube）"、"其他" 或 ""：明確記載可由口進食／經口進食（oral intake / PO diet）或開立口服飲食（如軟質、普通、細碎、糖尿病飲食等）且無鼻胃管／胃造口管灌時填 "由口進食"；明確記載鼻胃管／NG 管灌填 "留置鼻胃管（NG tube）"；明確記載胃造口／PEG 管灌填 "留置胃造口管（PEG tube）"；其他明確記載之特殊方式（如 NPO 禁食、TPN、空腸造口）填 "其他"。
+  * diet：當由口進食（或其他）且文件明確記載飲食質地／型態時填寫，優先對應："普通飲食"、"軟質飲食"、"細碎飲食"、"攪打飲食"、"半流質飲食"、"全流質飲食"、"清流質飲食"、"配方營養品"；若為其他明確型態則填原文；未明確記載填 ""。
+  * dietNote：若有明確記載飲食特殊事項或限制（如糖尿病飲食、低鈉低鉀、腎臟病飲食、限水 1000ml/day、素食、需增稠防嗆咳、需協助餵食等）則填入；未提及填 ""。
+  * **若文件未明確提及進食方式或飲食，三欄皆填空字串 ""，不可猜測，也不可列入 uncertainties！**
+- DNR 與緊急送醫意願 (institutionDnr, institutionDnrNote, emergencyPreference)：僅在文件**明確記載** DNR／安寧意願書／送醫偏好時填寫：
+  * institutionDnr 僅限填 "已簽署"、"未簽署"、"待家屬確認"、"不適用" 或 ""：明確記載已簽 DNR／DNR (+)/已簽署不施行心肺復甦術／健保卡註記 DNR／已簽安寧意願書填 "已簽署"；明確記載未簽 DNR／DNR (-)/拒絕簽署／Full code 全力急救填 "未簽署"；明確記載家屬討論中／待家屬確認填 "待家屬確認"。
+  * institutionDnrNote：若有明確補充 DNR 細節（如「不插管、不壓胸、不電擊」、「健保卡已註記」、「由家屬簽署」）則填入；否則填 ""。
+  * emergencyPreference：若有明確記載緊急送醫方向或善終意願（如「機構善終」、「病況惡化送成大醫院急診」、「以舒適照護為主不送急診」）則填入；否則填 ""。
+  * **若文件未明確提及 DNR 或送醫意願，三欄皆填空字串 ""，不可猜測，也不可列入 uncertainties！**
 
 【5. 臨床安全雙核對待確認項目 (uncertainties)】
 - 核心原則（沒出現不講，有出現但不確定才講）：
-  1. 【文件未出現之內容，絕對不要列入 uncertainties】：若上傳照片、圖片或文字中「完全沒有提到、未拍攝到」某個表單欄位（例如只拍了藥袋而沒拍到生命徵象、管路或回診單），該欄位留空即可，【絕對不可】因為沒出現就將其列為缺漏或放進 uncertainties！
+  1. 【文件未出現之內容，絕對不要列入 uncertainties】：若上傳照片、圖片或文字中「完全沒有提到、未拍攝到」某個表單欄位（例如只拍了藥袋而沒拍到生命徵象、管路、意識、皮膚、飲食、DNR 或回診單），該欄位留空即可，【絕對不可】因為沒出現就將其列為缺漏或放進 uncertainties！
   2. 【僅針對「有出現但不確定」的項目提醒】：只有當文件裡**明確有出現相關內容**，但有字跡潦草、模糊、部分遮蔽、劑量／頻率／途徑不明、診斷縮寫有多種解讀可能，或是**已明確提及某項目（例如有寫留置 Foley）卻缺少關鍵規格或置放日期**時，才列入 uncertainties 陣列中，於視窗提示護理人員核對：
      * field: 相關欄位或項目名稱（如：口服藥物、管路留置日期、出院診斷、回診安排、住民年齡等）
-     * fieldId: 對應表單欄位 ID（如 medications, medDays, diagnosis, conditionNote, tubes, tubesDateStart, tubeDateStart, followUp, admissionHospital, dischargeHospital, residentName, residentAge）
+     * fieldId: 對應表單欄位 ID（如 medications, medDays, diagnosis, conditionNote, tubes, tubesDateStart, tubeDateStart, followUp, admissionHospital, dischargeHospital, residentName, residentAge, consciousness, skin, feeding, institutionDnr）
      * reason: 具體不確定原因（如：「Cravit 劑量字跡模糊，可能為 250mg 或 500mg」、「有記載留置 Foley 但未註明確切置放日期」、「診斷寫 MS，可能為多發性硬化症 Multiple Sclerosis 或二尖瓣狹窄 Mitral Stenosis」）
      * suggestion: 建議護理人員採取的查證動作（如：「請查閱出院藥袋核對規格與數量」、「請向住民家屬或出院醫院病歷室確認確切置管日期」）
 - 若文件裡有出現的資訊都清晰無疑，則 uncertainties 請回傳空陣列 []。
 
-請嚴格輸出純 JSON 格式，絕對不要包含任何 markdown 標記或程式碼區塊（不要包含任何反引號標籤）：
+請嚴格輸出純 JSON 格式（所有欄位值除 uncertainties 外一律為單一字串，不要用陣列），絕對不要包含任何 markdown 標記或程式碼區塊（不要包含任何反引號標籤）：
 {
   "hospital": "",
   "residentName": "",
@@ -2761,6 +2776,15 @@
   "gcsEye": "",
   "gcsVerbal": "",
   "gcsMotor": "",
+  "consciousness": "",
+  "skin": "",
+  "skinDefect": "",
+  "feeding": "",
+  "diet": "",
+  "dietNote": "",
+  "institutionDnr": "",
+  "institutionDnrNote": "",
+  "emergencyPreference": "",
   "diagnosis": "",
   "conditionNote": "",
   "tubes": "",
@@ -2800,42 +2824,94 @@
 
         // Auto-fill form fields
         let filledCount = 0;
+        const filledFieldIds = new Set();
 
-        if (typeof resultJson.hospital === 'string' && resultJson.hospital.trim()) {
-          const hospitalVal = resultJson.hospital.trim();
+        // 相容模型偶爾回傳陣列或物件格式，避免靜默漏填
+        const normalizeAiText = (val, sep = '、') => {
+          if (val === null || val === undefined) return '';
+          if (Array.isArray(val)) {
+            return val
+              .map(item => {
+                if (item === null || item === undefined) return '';
+                if (typeof item === 'string' || typeof item === 'number') return String(item).trim();
+                if (typeof item === 'object') {
+                  return String(item.text || item.value || item.name || item.label || '').trim();
+                }
+                return '';
+              })
+              .filter(Boolean)
+              .join(sep)
+              .trim();
+          }
+          if (typeof val === 'string' || typeof val === 'number') return String(val).trim();
+          return '';
+        };
+
+        const isDefiniteText = (val, sep = '、') => {
+          const t = normalizeAiText(val, sep);
+          return Boolean(t && !['無', '未記載', '無法確定', '待確認', '不詳', '未知', '未填寫', 'N/A', 'n/a', 'none', 'None', 'null'].includes(t));
+        };
+
+        const setSelectWithOptionalOther = (selectId, value, { allowOther = true, otherText = '' } = {}) => {
+          const sel = $(selectId);
+          if (!sel || !value) return false;
+          const opts = [...sel.options].map(o => o.value);
+          if (opts.includes(value)) {
+            sel.value = value;
+            const otherInput = sel.parentElement?.querySelector('[data-other-input]');
+            if (otherInput && value !== '其他') {
+              otherInput.classList.remove('show');
+            }
+            filledFieldIds.add(selectId);
+            return true;
+          }
+          if (allowOther && opts.includes('其他')) {
+            sel.value = '其他';
+            const otherInput = sel.parentElement?.querySelector('[data-other-input]');
+            if (otherInput) {
+              otherInput.value = normalizeDateToSlash(otherText || value);
+              otherInput.classList.add('show');
+              otherInput.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+            filledFieldIds.add(selectId);
+            return true;
+          }
+          return false;
+        };
+
+        const hospitalVal = normalizeAiText(resultJson.hospital);
+        if (isDefiniteText(hospitalVal)) {
           if (state.mode === 'discharge') {
             const el = $('dischargeHospital');
-            if (el) { el.value = hospitalVal; filledCount++; }
+            if (el) { el.value = hospitalVal; filledFieldIds.add('dischargeHospital'); filledCount++; }
           } else {
             $('newSource').value = '醫院出院';
+            filledFieldIds.add('newSource');
             updateAdmissionSource();
             const el = $('admissionHospital');
-            if (el) { el.value = hospitalVal; filledCount++; }
+            if (el) { el.value = hospitalVal; filledFieldIds.add('admissionHospital'); filledCount++; }
           }
         }
 
-        const isDefiniteText = val => {
-          if (!val || typeof val !== 'string') return false;
-          const t = val.trim();
-          return t && !['無', '未記載', '無法確定', '待確認', '不詳', '未知', '未填寫'].includes(t);
-        };
-
-        if (isDefiniteText(resultJson.residentName) && !$('residentName').value.trim()) {
-          $('residentName').value = resultJson.residentName.trim();
+        const residentNameVal = normalizeAiText(resultJson.residentName);
+        if (isDefiniteText(residentNameVal) && !$('residentName').value.trim()) {
+          $('residentName').value = residentNameVal;
+          filledFieldIds.add('residentName');
           filledCount++;
         }
 
         if (resultJson.residentAge !== undefined && !$('residentAge').value.trim()) {
-          const ageStr = String(resultJson.residentAge || '').replace(/[^\d]/g, '');
+          const ageStr = normalizeAiText(resultJson.residentAge).replace(/[^\d]/g, '');
           const ageNum = Number(ageStr);
           if (ageStr && Number.isFinite(ageNum) && ageNum > 0 && ageNum <= 130) {
             $('residentAge').value = String(ageNum);
+            filledFieldIds.add('residentAge');
             filledCount++;
           }
         }
 
         const normalizeGenderValue = (val, fallbackText = '') => {
-          const s = String(val || '').trim();
+          const s = normalizeAiText(val);
           if (s) {
             if (/^(?:男性|男|男生|male|m|man|mr\.?)$/i.test(s) || /(?:^|[\s:：/／])(?:男性|男生|male)(?:$|[\s/／])/i.test(s)) return '男性';
             if (/^(?:女性|女|女生|female|f|woman|ms\.?|mrs\.?)$/i.test(s) || /(?:^|[\s:：/／])(?:女性|女生|female)(?:$|[\s/／])/i.test(s)) return '女性';
@@ -2856,11 +2932,10 @@
           return '';
         };
 
-        let genderFilled = false;
         const resolvedGender = normalizeGenderValue(resultJson.gender, rawInputText);
         if (resolvedGender) {
           $('gender').value = resolvedGender;
-          genderFilled = true;
+          filledFieldIds.add('gender');
           filledCount++;
         }
 
@@ -2868,9 +2943,9 @@
           const validE = new Set(['E4', 'E3', 'E2', 'E1', 'EC']);
           const validV = new Set(['V5', 'V4', 'V3', 'V2', 'V1', 'VT', 'VE', 'VA']);
           const validM = new Set(['M6', 'M5', 'M4', 'M3', 'M2', 'M1']);
-          let e = String(json?.gcsEye || '').trim().toUpperCase().replace(/\s+/g, '');
-          let v = String(json?.gcsVerbal || '').trim().toUpperCase().replace(/\s+/g, '');
-          let m = String(json?.gcsMotor || '').trim().toUpperCase().replace(/\s+/g, '');
+          let e = normalizeAiText(json?.gcsEye).toUpperCase().replace(/\s+/g, '');
+          let v = normalizeAiText(json?.gcsVerbal).toUpperCase().replace(/\s+/g, '');
+          let m = normalizeAiText(json?.gcsMotor).toUpperCase().replace(/\s+/g, '');
           if (e && /^[1-4C]$/.test(e)) e = 'E' + e;
           if (v && /^[1-5TEA]$/.test(v)) v = 'V' + v;
           if (m && /^[1-6]$/.test(m)) m = 'M' + m;
@@ -2909,69 +2984,223 @@
         if (resolvedGcs.eye && $('gcsEye')) {
           $('gcsEye').value = resolvedGcs.eye;
           gcsFilledIds.push('gcsEye');
+          filledFieldIds.add('gcsEye');
         }
         if (resolvedGcs.verbal && $('gcsVerbal')) {
           $('gcsVerbal').value = resolvedGcs.verbal;
           gcsFilledIds.push('gcsVerbal');
+          filledFieldIds.add('gcsVerbal');
         }
         if (resolvedGcs.motor && $('gcsMotor')) {
           $('gcsMotor').value = resolvedGcs.motor;
           gcsFilledIds.push('gcsMotor');
+          filledFieldIds.add('gcsMotor');
         }
         if (gcsFilledIds.length > 0) filledCount++;
 
-        if (isDefiniteText(resultJson.diagnosis)) {
-          const cleanDiag = normalizeDateToSlash(String(resultJson.diagnosis).replace(/[\[\]]/g, '').trim());
-          $('diagnosis').value = cleanDiag;
+        // 意識狀態（僅於文件明確記載時帶入，未記載則留白）
+        const rawConsciousness = normalizeAiText(resultJson.consciousness);
+        if (isDefiniteText(rawConsciousness)) {
+          let mappedCons = rawConsciousness;
+          if (/^(?:清醒|意識清醒|意識清楚|清楚|alert|clear|oriented)$/i.test(rawConsciousness)) mappedCons = '清醒';
+          else if (/^(?:嗜睡|drowsy|lethargic|lethargy)$/i.test(rawConsciousness)) mappedCons = '嗜睡';
+          else if (/^(?:混亂|意識混亂|譫妄|confused|confusion|delirium)$/i.test(rawConsciousness)) mappedCons = '混亂';
+          else if (/^(?:昏睡|somnolent|somnolence|stuporous)$/i.test(rawConsciousness)) mappedCons = '昏睡';
+          else if (/^(?:木僵|stupor)$/i.test(rawConsciousness)) mappedCons = '木僵';
+          else if (/^(?:半昏迷|semicoma|semi-coma)$/i.test(rawConsciousness)) mappedCons = '半昏迷';
+          else if (/^(?:植物人|vegetative)$/i.test(rawConsciousness)) mappedCons = '植物人';
+          if (setSelectWithOptionalOther('consciousness', mappedCons, { allowOther: true, otherText: rawConsciousness })) {
+            filledCount++;
+          }
+        }
+
+        // 皮膚完整性（僅於文件明確記載時帶入，未記載則留白）
+        const rawSkin = normalizeAiText(resultJson.skin);
+        const rawSkinDefect = normalizeAiText(resultJson.skinDefect);
+        let mappedSkin = '';
+        if (isDefiniteText(rawSkin)) {
+          if (/^(?:完整|皮膚完整|正常|無傷口|無壓傷|intact|skin intact)$/i.test(rawSkin)) mappedSkin = '完整';
+          else if (/缺損|傷口|壓傷|壓瘡|褥瘡|破皮|潰瘍|擦傷|縫合|tear|ulcer|wound|pressure/i.test(rawSkin)) mappedSkin = '缺損';
+          else if (rawSkin === '其他') mappedSkin = '其他';
+          else mappedSkin = '其他';
+        } else if (isDefiniteText(rawSkinDefect)) {
+          mappedSkin = '缺損';
+        }
+        if (mappedSkin && $('skin')) {
+          $('skin').value = mappedSkin;
+          filledFieldIds.add('skin');
+          updateConditionalFields();
+          if ((mappedSkin === '缺損' || mappedSkin === '其他') && $('skinDefect')) {
+            const defectVal = isDefiniteText(rawSkinDefect) ? rawSkinDefect : (rawSkin !== '缺損' && rawSkin !== '其他' ? rawSkin : '');
+            if (defectVal) {
+              $('skinDefect').value = normalizeDateToSlash(defectVal);
+              filledFieldIds.add('skinDefect');
+            }
+          }
           filledCount++;
         }
 
-        if (isDefiniteText(resultJson.conditionNote)) {
-          let cleanCond = normalizeDateToSlash(resultJson.conditionNote.trim());
+        const diagVal = normalizeAiText(resultJson.diagnosis, ' ');
+        if (isDefiniteText(diagVal)) {
+          const cleanDiag = normalizeDateToSlash(diagVal.replace(/[\[\]]/g, '').trim());
+          $('diagnosis').value = cleanDiag;
+          filledFieldIds.add('diagnosis');
+          filledCount++;
+        }
+
+        const condVal = normalizeAiText(resultJson.conditionNote, '');
+        if (isDefiniteText(condVal)) {
+          let cleanCond = normalizeDateToSlash(condVal);
           // 徹底濾除開頭之「標題：」、「病況描述：」、「交班重點：」等前綴贅字
           cleanCond = cleanCond.replace(/^(?:【?[^】\n]{0,10}(?:標題|病況描述|交班重點|病況重點|交班內容|重點|主訴|歷程)[^】\n]{0,10}】?[:：]\s*)+/i, '');
           cleanCond = cleanCond.replace(/^#+\s*/, '').trim();
           $('conditionNote').value = cleanCond;
+          filledFieldIds.add('conditionNote');
           filledCount++;
         }
 
-        const tubesText = Array.isArray(resultJson.tubes)
-          ? resultJson.tubes.map(v => String(v || '').trim()).filter(Boolean).join('、')
-          : String(resultJson.tubes || '').trim();
-        if (tubesText && tubesText !== '無' && !['無法確定', '待確認', '不詳', '未知'].includes(tubesText)) {
-          const tLower = tubesText.toLowerCase();
-          if (tLower.includes('ng') || tubesText.includes('鼻胃管')) {
-            $('feeding').value = '留置鼻胃管（NG tube）';
+        // 多重管路智慧分流：同時支援鼻胃管/胃造口與導尿管/氣切等其他管路並存，不互相覆蓋吃掉
+        let feedingTubeFilled = false;
+        let nonFeedingTubeFilled = false;
+        const tubesText = normalizeAiText(resultJson.tubes, '、');
+        if (isDefiniteText(tubesText)) {
+          const tubeItems = tubesText.split(/[、，,;；\r\n]+/).map(s => s.trim()).filter(Boolean);
+          const nonFeedingTubes = [];
+          for (const item of tubeItems) {
+            const tLower = item.toLowerCase();
+            if (tLower.includes('ng') || item.includes('鼻胃管')) {
+              $('feeding').value = '留置鼻胃管（NG tube）';
+              filledFieldIds.add('feeding');
+              feedingTubeFilled = true;
+              updateFeedingFields();
+              const sizeMatch = item.match(/(\d{1,2}\s*Fr)/i);
+              if (sizeMatch && $('tubeSize')) {
+                const normSize = sizeMatch[1].replace(/\s+/g, '').replace(/fr/i, 'Fr');
+                setSelectWithOptionalOther('tubeSize', normSize, { allowOther: true, otherText: normSize });
+              }
+            } else if (tLower.includes('peg') || item.includes('胃造口')) {
+              $('feeding').value = '留置胃造口管（PEG tube）';
+              filledFieldIds.add('feeding');
+              feedingTubeFilled = true;
+              updateFeedingFields();
+              const sizeMatch = item.match(/(\d{1,2}\s*Fr)/i);
+              if (sizeMatch && $('tubeSize')) {
+                const normSize = sizeMatch[1].replace(/\s+/g, '').replace(/fr/i, 'Fr');
+                setSelectWithOptionalOther('tubeSize', normSize, { allowOther: true, otherText: normSize });
+              }
+            } else if (!['無', '無管路', '未留置'].includes(item)) {
+              nonFeedingTubes.push(item);
+            }
+          }
+          if (nonFeedingTubes.length > 0 && $('tubes')) {
+            $('tubes').value = normalizeDateToSlash(nonFeedingTubes.join('、'));
+            filledFieldIds.add('tubes');
+            nonFeedingTubeFilled = true;
+          }
+          if (feedingTubeFilled || nonFeedingTubeFilled) filledCount++;
+        }
+
+        // 進食方式與飲食型態（僅於文件明確記載時帶入；若已由管路偵測 NG/PEG 則維持管灌）
+        const rawFeeding = normalizeAiText(resultJson.feeding);
+        const rawDiet = normalizeAiText(resultJson.diet);
+        const rawDietNote = normalizeAiText(resultJson.dietNote);
+        if (!feedingTubeFilled && isDefiniteText(rawFeeding)) {
+          let mappedFeeding = '';
+          if (/由口|經口|自行進食|口進食|oral|po\s*diet/i.test(rawFeeding)) mappedFeeding = '由口進食';
+          else if (/ng|鼻胃管/i.test(rawFeeding)) mappedFeeding = '留置鼻胃管（NG tube）';
+          else if (/peg|胃造口/i.test(rawFeeding)) mappedFeeding = '留置胃造口管（PEG tube）';
+          else mappedFeeding = rawFeeding;
+
+          if (setSelectWithOptionalOther('feeding', mappedFeeding, { allowOther: true, otherText: rawFeeding })) {
             updateFeedingFields();
-            const sizeMatch = tubesText.match(/(\d{2}\s*Fr)/i);
-            if (sizeMatch && $('tubeSize')) $('tubeSize').value = sizeMatch[1].replace(/\s+/g, '').replace(/fr/i, 'Fr');
+            if (mappedFeeding === '留置鼻胃管（NG tube）' || mappedFeeding === '留置胃造口管（PEG tube）') {
+              feedingTubeFilled = true;
+            }
             filledCount++;
-          } else if (tLower.includes('peg') || tubesText.includes('胃造口')) {
-            $('feeding').value = '留置胃造口管（PEG tube）';
-            updateFeedingFields();
-            filledCount++;
-          } else {
-            $('tubes').value = normalizeDateToSlash(tubesText);
+          }
+        }
+        const currentFeeding = $('feeding')?.value || '';
+        if ((currentFeeding === '由口進食' || currentFeeding === '其他')) {
+          if (isDefiniteText(rawDiet)) {
+            let mappedDiet = rawDiet;
+            if (/普通|一般|regular/i.test(rawDiet)) mappedDiet = '普通飲食';
+            else if (/軟質|軟食|soft/i.test(rawDiet)) mappedDiet = '軟質飲食';
+            else if (/細碎|碎食|minced/i.test(rawDiet)) mappedDiet = '細碎飲食';
+            else if (/攪打|泥狀|糊餐|puree/i.test(rawDiet)) mappedDiet = '攪打飲食';
+            else if (/半流質|semi[- ]?liquid/i.test(rawDiet)) mappedDiet = '半流質飲食';
+            else if (/全流質|full[- ]?liquid/i.test(rawDiet)) mappedDiet = '全流質飲食';
+            else if (/清流質|clear[- ]?liquid/i.test(rawDiet)) mappedDiet = '清流質飲食';
+            else if (/配方|營養品|安素|亞培/i.test(rawDiet)) mappedDiet = '配方營養品';
+            if (setSelectWithOptionalOther('diet', mappedDiet, { allowOther: true, otherText: rawDiet })) {
+              filledCount++;
+            }
+          }
+          if (isDefiniteText(rawDietNote) && $('dietNote')) {
+            $('dietNote').value = normalizeDateToSlash(rawDietNote);
+            filledFieldIds.add('dietNote');
             filledCount++;
           }
         }
 
-        if (resultJson.tubeDate) {
-          const iso = toIsoDate(normalizeDateToSlash(resultJson.tubeDate));
+        const tubeDateVal = normalizeAiText(resultJson.tubeDate);
+        if (isDefiniteText(tubeDateVal)) {
+          const iso = toIsoDate(normalizeDateToSlash(tubeDateVal));
           if (iso) {
-            if ($('tubesDateStart')) $('tubesDateStart').value = iso;
-            if ($('tubeDateStart')) $('tubeDateStart').value = iso;
+            if (feedingTubeFilled && $('tubeDateStart')) {
+              $('tubeDateStart').value = iso;
+              filledFieldIds.add('tubeDateStart');
+            }
+            if (nonFeedingTubeFilled && $('tubesDateStart')) {
+              $('tubesDateStart').value = iso;
+              filledFieldIds.add('tubesDateStart');
+            }
+            if (!feedingTubeFilled && !nonFeedingTubeFilled && $('tubesDateStart')) {
+              $('tubesDateStart').value = iso;
+              filledFieldIds.add('tubesDateStart');
+            }
           }
         }
 
-        if (isDefiniteText(resultJson.medications)) {
-          $('medications').value = cleanAiMedicationGroups(normalizeDateToSlash(resultJson.medications.trim()));
+        // DNR 與緊急送醫意願（僅於文件明確記載時帶入，未記載則留白）
+        const rawDnr = normalizeAiText(resultJson.institutionDnr);
+        if (isDefiniteText(rawDnr) && $('institutionDnr')) {
+          let mappedDnr = '';
+          if (/已簽|同意|signed|dnr\s*\(\+\)|dnr\s*\+|健保卡.*註記|不施行心肺/i.test(rawDnr) && !/未簽|拒絕|不同意|無簽|dnr\s*\(-\)/i.test(rawDnr)) {
+            mappedDnr = '已簽署';
+          } else if (/未簽|拒絕|不同意|無簽|full\s*code|全力急救|dnr\s*\(-\)/i.test(rawDnr)) {
+            mappedDnr = '未簽署';
+          } else if (/待家屬|討論中|考慮中|pending/i.test(rawDnr)) {
+            mappedDnr = '待家屬確認';
+          } else if (/不適用/i.test(rawDnr)) {
+            mappedDnr = '不適用';
+          }
+          if (mappedDnr && setSelectWithOptionalOther('institutionDnr', mappedDnr, { allowOther: false })) {
+            filledCount++;
+          }
+        }
+        const rawDnrNote = normalizeAiText(resultJson.institutionDnrNote);
+        if (isDefiniteText(rawDnrNote) && $('institutionDnrNote')) {
+          $('institutionDnrNote').value = normalizeDateToSlash(rawDnrNote);
+          filledFieldIds.add('institutionDnrNote');
+          filledCount++;
+        }
+        const rawEmergencyPref = normalizeAiText(resultJson.emergencyPreference);
+        if (isDefiniteText(rawEmergencyPref) && $('emergencyPreference')) {
+          $('emergencyPreference').value = normalizeDateToSlash(rawEmergencyPref);
+          filledFieldIds.add('emergencyPreference');
+          filledCount++;
+        }
+
+        const medsVal = normalizeAiText(resultJson.medications, '、');
+        if (isDefiniteText(medsVal)) {
+          $('medications').value = cleanAiMedicationGroups(normalizeDateToSlash(medsVal));
+          filledFieldIds.add('medications');
           filledCount++;
         }
 
         if (resultJson.medDays !== undefined) {
-          let cleanDays = String(resultJson.medDays || '').replace(/[^\d]/g, '');
-          const scanText = `${rawInputText} ${resultJson.medications || ''}`;
+          let cleanDays = normalizeAiText(resultJson.medDays).replace(/[^\d]/g, '');
+          const scanText = `${rawInputText} ${medsVal || ''}`;
           // 1. 抓取文字中明確標註之開立天數 (如 14天、x14天、開立14天、共14天、14日、14D、14days)
           const dayMatches = [...scanText.matchAll(/(?:[xX*×]\s*|開立\s*|共\s*|\b)(\d+)\s*(?:天|日|days?|D\b)/gi)]
             .map(m => Number(m[1]))
@@ -2996,23 +3225,26 @@
           }
           if (cleanDays) {
             $('medDays').value = cleanDays;
+            filledFieldIds.add('medDays');
             filledCount++;
           }
         }
 
-        if (isDefiniteText(resultJson.followUp)) {
-          $('followUp').value = normalizeDateToSlash(resultJson.followUp.trim());
+        const followUpVal = normalizeAiText(resultJson.followUp, '；');
+        if (isDefiniteText(followUpVal)) {
+          $('followUp').value = normalizeDateToSlash(followUpVal);
+          filledFieldIds.add('followUp');
           filledCount++;
         }
-        if (resultJson.followUpNote && typeof resultJson.followUpNote === 'string' && resultJson.followUpNote.trim()) {
-          $('followUpNote').value = normalizeDateToSlash(resultJson.followUpNote.trim());
+        const followUpNoteVal = normalizeAiText(resultJson.followUpNote, '；');
+        if (isDefiniteText(followUpNoteVal)) {
+          $('followUpNote').value = normalizeDateToSlash(followUpNoteVal);
+          filledFieldIds.add('followUpNote');
           filledCount++;
         }
 
-        // Trigger input & change events for touched state and live preview update
-        const triggerIds = ['residentName', 'residentAge', 'newSource', 'admissionHospital', 'dischargeHospital', 'feeding', 'tubeSize', 'tubes', 'diagnosis', 'conditionNote', 'medications', 'medDays', 'followUp', ...gcsFilledIds];
-        if (genderFilled) triggerIds.push('gender');
-        triggerIds.forEach(id => {
+        // Trigger input & change events ONLY for fields actually filled by AI
+        filledFieldIds.forEach(id => {
           const el = $(id);
           if (el && el.value) {
             state.touchedFields.add(id);
@@ -4010,16 +4242,34 @@ ${state.lastRecord}`;
         task.isAnalyzing = false;
         updateOuterAiProgress(target, 100, 'success');
 
-        const isDefiniteFieldText = val => {
-          if (!val || typeof val !== 'string') return false;
-          const t = val.trim();
-          return t && !['無', '未記載', '無法確定', '待確認', '不詳', '未知', '未填寫'].includes(t);
+        const normalizeFieldAiText = (val, sep = '、') => {
+          if (val === null || val === undefined) return '';
+          if (Array.isArray(val)) {
+            return val
+              .map(item => {
+                if (item === null || item === undefined) return '';
+                if (typeof item === 'string' || typeof item === 'number') return String(item).trim();
+                if (typeof item === 'object') return String(item.text || item.value || item.name || item.label || '').trim();
+                return '';
+              })
+              .filter(Boolean)
+              .join(sep)
+              .trim();
+          }
+          if (typeof val === 'string' || typeof val === 'number') return String(val).trim();
+          return '';
+        };
+
+        const isDefiniteFieldText = (val, sep = '、') => {
+          const t = normalizeFieldAiText(val, sep);
+          return Boolean(t && !['無', '未記載', '無法確定', '待確認', '不詳', '未知', '未填寫', 'N/A', 'n/a', 'none', 'None', 'null'].includes(t));
         };
 
         // 專屬回填：僅寫入專屬目標欄位，且僅回填確定內容，絕不覆寫其他表單內容！
         if (target === 'conditionNote') {
-          if (isDefiniteFieldText(resultJson.conditionNote)) {
-            let cleanCond = normalizeDateToSlash(resultJson.conditionNote.trim());
+          const condFieldVal = normalizeFieldAiText(resultJson.conditionNote, '');
+          if (isDefiniteFieldText(condFieldVal)) {
+            let cleanCond = normalizeDateToSlash(condFieldVal);
             // 徹底濾除開頭之「標題：」、「病況描述：」、「交班重點：」等前綴贅字
             cleanCond = cleanCond.replace(/^(?:【?[^】\n]{0,10}(?:標題|病況描述|交班重點|病況重點|交班內容|重點|主訴|歷程)[^】\n]{0,10}】?[:：]\s*)+/i, '');
             cleanCond = cleanCond.replace(/^#+\s*/, '').trim();
@@ -4029,23 +4279,25 @@ ${state.lastRecord}`;
             $('conditionNote').dispatchEvent(new Event('change', { bubbles: true }));
           }
         } else if (target === 'diagnosis') {
-          if (isDefiniteFieldText(resultJson.diagnosis)) {
-            const cleanDiag = normalizeDateToSlash(String(resultJson.diagnosis).replace(/[\[\]]/g, '').trim());
+          const diagFieldVal = normalizeFieldAiText(resultJson.diagnosis, ' ');
+          if (isDefiniteFieldText(diagFieldVal)) {
+            const cleanDiag = normalizeDateToSlash(diagFieldVal.replace(/[\[\]]/g, '').trim());
             $('diagnosis').value = cleanDiag;
             state.touchedFields.add('diagnosis');
             $('diagnosis').dispatchEvent(new Event('input', { bubbles: true }));
             $('diagnosis').dispatchEvent(new Event('change', { bubbles: true }));
           }
         } else if (target === 'medications') {
-          if (isDefiniteFieldText(resultJson.medications)) {
-            $('medications').value = cleanAiMedicationGroups(normalizeDateToSlash(resultJson.medications.trim()));
+          const medsFieldVal = normalizeFieldAiText(resultJson.medications, '、');
+          if (isDefiniteFieldText(medsFieldVal)) {
+            $('medications').value = cleanAiMedicationGroups(normalizeDateToSlash(medsFieldVal));
             state.touchedFields.add('medications');
             $('medications').dispatchEvent(new Event('input', { bubbles: true }));
             $('medications').dispatchEvent(new Event('change', { bubbles: true }));
           }
           if (resultJson.medDays !== undefined) {
-            let cleanDays = String(resultJson.medDays || '').replace(/[^\d]/g, '');
-            const scanText = `${rawText} ${resultJson.medications || ''}`;
+            let cleanDays = normalizeFieldAiText(resultJson.medDays).replace(/[^\d]/g, '');
+            const scanText = `${rawText} ${medsFieldVal || ''}`;
             // 1. 抓取文字中明確標註之開立天數 (如 14天、x14天、開立14天、共14天、14日、14D、14days)
             const dayMatches = [...scanText.matchAll(/(?:[xX*×]\s*|開立\s*|共\s*|\b)(\d+)\s*(?:天|日|days?|D\b)/gi)]
               .map(m => Number(m[1]))
@@ -4173,7 +4425,7 @@ ${state.lastRecord}`;
       return record.replace(cleanOutput, manualOutput);
     };
 
-    $('appVersion').textContent='版本日期：115/12/20｜升級 AI 模型排序為嚴格最新世代優先（Gemini 4.0／未來 5.0・6.0 優先於舊版），保留上方置中模型常駐顯示'; $('appVersion').setAttribute('aria-label','版本日期：115年12月20日，升級 AI 模型排序為嚴格最新世代優先（Gemini 4.0／未來 5.0・6.0 優先於舊版），保留上方置中模型常駐顯示');
+    $('appVersion').textContent='版本日期：115/12/22｜修復 AI 帶入與多重管路／陣列漏填，新增意識、皮膚、進食與 DNR 明確記載自動帶入'; $('appVersion').setAttribute('aria-label','版本日期：115年12月22日，修復 AI 帶入與多重管路／陣列漏填，新增意識、皮膚、進食與 DNR 明確記載自動帶入');
   </script>
 <script>
     /* === 最新模型偵測與 AI 代入模型即時提示（支援 Dialog Top-Layer，零版面異動） === */

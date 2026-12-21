@@ -1614,7 +1614,7 @@
     $('wordBtn').addEventListener('click',()=>{ if(!state.lastRecord)return; const c=common(); const html=`<!doctype html><html><head><meta charset="utf-8"><title>${escapeHtml(c.name)}護理紀錄</title><style>body,h1,p{text-align:left}p{white-space:pre-wrap}</style></head><body><h1>${state.mode==='new'?'新入住':'出院'}護理紀錄</h1><p>${escapeHtml(state.lastRecord).replace(/\n/g,'<br>')}</p></body></html>`; const safeFilePart=value=>String(value||'未填').replace(/\//g,'／').replace(/:/g,'：').replace(/[\\*?"<>|]/g,'-').replace(/\s+/g,' ').trim(); const blob=new Blob(['\ufeff',html],{type:'application/msword'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`${safeFilePart(c.name||'住民')} ${safeFilePart(c.dateTime)} 護理紀錄.doc`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); });
     const updateTubeDateMode=prefix=>{ const end=$( `${prefix}End` ); if(!end) return; const single=text(`${prefix}Mode`)==='single'; end.hidden=single; end.disabled=single; };
     ['tubeDate','tubesDate','otherTubesDate'].forEach(prefix=>{ $(`${prefix}Mode`).addEventListener('change',()=>updateTubeDateMode(prefix)); updateTubeDateMode(prefix); });
-    const setCurrentRecordDateTime=()=>{ const now=new Date(); const val=`${now.getFullYear()-1911}/${pad2(now.getMonth()+1)}/${pad2(now.getDate())} ${pad2(now.getHours())}:${pad2(now.getMinutes())}`; $('recordDateTime').value=val; $('recordDateTime').setAttribute('value',val); }; const now=new Date(),todayIso=`${now.getFullYear()}-${pad2(now.getMonth()+1)}-${pad2(now.getDate())}`; const setVersionDate=()=>{ const version=$('appVersion'); if(!version) return; const value='115/12/22'; version.textContent=`版本日期：115/12/22｜修復 AI 帶入與多重管路／陣列漏填，新增意識、皮膚、進食與 DNR 明確記載自動帶入`; version.setAttribute('aria-label','版本日期：115年12月22日，修復 AI 帶入與多重管路／陣列漏填，新增意識、皮膚、進食與 DNR 明確記載自動帶入'); }; setCurrentRecordDateTime(); setVersionDate(); ['tubeDateStart','tubeDateEnd','tubesDateStart','tubesDateEnd','otherTubesDateStart','otherTubesDateEnd'].forEach(id=>$(id).value=todayIso);
+    const setCurrentRecordDateTime=()=>{ const now=new Date(); const val=`${now.getFullYear()-1911}/${pad2(now.getMonth()+1)}/${pad2(now.getDate())} ${pad2(now.getHours())}:${pad2(now.getMinutes())}`; $('recordDateTime').value=val; $('recordDateTime').setAttribute('value',val); }; const now=new Date(),todayIso=`${now.getFullYear()}-${pad2(now.getMonth()+1)}-${pad2(now.getDate())}`; const setVersionDate=()=>{ const version=$('appVersion'); if(!version) return; const value='115/12/22'; version.textContent=`版本日期：115/12/22｜修復 AI 帶入與多重管路／陣列漏填，新增意識、皮膚、進食與 DNR 帶入，優化台灣臨床護理紀錄口吻`; version.setAttribute('aria-label','版本日期：115年12月22日，修復 AI 帶入與多重管路／陣列漏填，新增意識、皮膚、進食與 DNR 帶入，優化台灣臨床護理紀錄口吻'); }; setCurrentRecordDateTime(); setVersionDate(); ['tubeDateStart','tubeDateEnd','tubesDateStart','tubesDateEnd','otherTubesDateStart','otherTubesDateEnd'].forEach(id=>$(id).value=todayIso);
     const music=$('backgroundMusic'),musicToggle=$('musicToggle'),musicPrev=$('musicPrev'),musicNext=$('musicNext'),musicVolume=$('musicVolume'),musicProgress=$('musicProgress'),musicTime=$('musicTime'),musicTrack=$('musicTrack'),musicRepeat=$('musicRepeat'),musicPlayPause=$('musicPlayPause');
     const musicLibraries={
       japanese:{label:'日語',tracks:[{title:'Believe',src:'assets/audio/japanese/Believe.mp3'},{title:'brave heart',src:'assets/audio/japanese/brave heart.mp3'},{title:'Dan Dan Kokoro Hikareteku',src:'assets/audio/japanese/Dan Dan Kokoro Hikareteku.flac'},{title:'Every Little Thing - Time Goes By',src:'assets/audio/japanese/Every Little Thing - Time Goes By.mp3'},{title:'YOASOBI - 群青',src:'assets/audio/japanese/YOASOBI - 群青.flac'}]},
@@ -2659,8 +2659,16 @@
 - 【嚴禁輸出「標題：」或任何標題前綴】：開頭絕對不要出現任何「標題：」、「病況描述：」、「交班重點：」、「病況重點：」或「#」等前綴贅字，直接從本次臨床病況核心開始陳述！
 - 【簡單重點掌握，嚴禁條列式與分段】：核心重點清晰，讓接班護理師一眼掌握關鍵臨床與照護資訊，杜絕贅詞廢話。絕對不要分段、不要換行、不要使用 1. 2. 3. 或星號條列！
 - 【嚴禁出現個案姓名與年齡】：表單已有基本資料欄位，內容中「絕對不要出現住民姓名或年齡」（嚴禁寫「王大明，82歲」等），直接從本次就醫核心歷程開始陳述！
-- 【連貫故事化敘事，一氣呵成不分段】：
-  * 將就醫起因、手術侵入處置、重要日期（一律使用民國年斜線「/」如 115/09/01，嚴禁橫線 -）、出院病況穩定度、目前殘餘功能狀態、特殊醫囑限制（如限水 1000ml/day、A-V shunt 患側禁治、特定擺位）、感染防護（MRSA 等）、危急紅旗警訊 (Red Flags) 與家屬重要囑託，【融合成一篇通順流暢、邏輯緊密的單一完整連貫故事敘事段落】。
+- 【台灣臨床護理紀錄自然口吻＆去英文直譯腔（極重要）】：
+  * 必須改寫成「台灣長照／醫院護理師真實書寫的客觀、精煉護理紀錄語氣」，**絕對不要逐字直譯英文病歷**，也不要寫成散文或故事體！
+  * 嚴禁翻譯腔與 AI 腔：避免出現「患者／病患／該個案／他／她／被送往／呈現出／展現出／顯示出／進行了……的處置／經歷了手術／在穩定的狀態下被允許出院／處於……狀態之後」等生硬說法。
+  * 常見英文病歷用語請自然轉化為台灣臨床慣用語：admitted due to →「因……入院」、underwent →「接受……（處置／手術）」、status post (s/p) →「……術後」、rule out (r/o) →「疑似／待排除……」（不確定語氣不可改成確定）、discharged in stable condition →「病況穩定出院」、follow up at OPD →「門診追蹤」；優先使用台灣護理用語（如「壓傷」、「鼻胃管」、「導尿管」、「抽痰」、「呼吸喘」、「血氧偏低」）。
+  * 語氣對照範例：
+    - 避免直譯：「患者於 115/12/01 因發燒和呼吸困難被送往急診，在住院期間進行了抗生素治療，最後在穩定的狀態下被允許出院。」
+    - 正確護理紀錄：「115/12/01 因發燒、呼吸喘至急診就醫並入院，住院期間予抗生素治療，症狀改善且病況穩定後出院，後續需密切觀察體溫及呼吸變化。」
+  * 安全底線：只修飾語句流暢度與台灣臨床用語，**嚴禁新增、刪減、改寫或推論任何臨床事實、診斷、檢驗數值、日期或醫囑**。
+- 【連貫臨床敘事，一氣呵成不分段】：
+  * 將就醫起因、手術或侵入性處置、重要日期（一律使用民國年斜線「/」如 115/09/01，嚴禁橫線 -）、出院病況穩定度、目前殘餘功能狀態、特殊醫囑限制（如限水 1000ml/day、A-V shunt 患側禁治、特定擺位）、感染防護（MRSA 等）、危急紅旗警訊 (Red Flags) 與家屬重要囑託，【整理成一段客觀精煉、通順自然的單一完整臨床護理交班段落】。
 - 【專業名詞中英文對照規範（清爽不雜亂、視專有名詞多寡靈活判斷）】：
   * 全數以台灣臨床標準「繁體中文」專業呈現。
   * 【情況一：專有名詞較多時】：少見特殊診斷術語（如 AMI、CABG、BPH、VVS、PEG、MG、A-V shunt 等），3 個不夠可視情況彈性增加附上 (英文縮寫)，幫助護理同仁增長臨床新知；此時常見簡單疾病（高血壓、糖尿病、骨折、高血脂、心臟衰竭等）則全數直接寫純中文，不附英文，以防畫面過亂。
@@ -2668,7 +2676,7 @@
 - 離題防呆機制：若所提供內容與臨床病況交班差距過大或跳出太遠，AI 請斟酌切勿強行帶入，填空字串 ""。
 
 【2. 疾病／病史 (diagnosis)】
-- 僅填入確定診斷，絕對不可添加不確定內容。
+- 僅填入確定診斷，絕對不可添加不確定內容；翻譯英文診斷時請使用台灣臨床標準繁體中文病名（避免生硬直譯或中國大陸用語，如用「高血脂」、「慢性腎臟病」、「泌尿道感染」、「吸入性肺炎」、「壓傷」、「腦中風」），且不得擅自改變原診斷意義或嚴重度。
 - 嚴格禁用中括號 [ 與 ]：輸出結果中「絕對不要出現任何中括號 [ 或 ]」！
 - 疾病一律使用「1. 2. 3. 4.」數字編號依序標示，並執行【資料來源精準判斷】：
   A. 【資料來源確定只有「出院診斷」時之呈現原則（極重要）】：
@@ -3611,7 +3619,7 @@ ${focusHeader}
 住民姓名：[姓名]，年齡：[年齡] 歲，性別：[性別]。
 [入住/出院途徑、交通方式與陪同者；量測體重；安排隔離留觀；入住體檢與衛生耗材；GCS 與意識狀態；肌力（MP）；疼痛 NRS；Check Vital signs 生命徵象（【生命徵象呈現方式完全不異動，保持未優化之前的原始呈現方式】，例如初稿為「Check Vital signs：36.8, 82, 18, BP：125/70mmHg, SpO₂：94%」即完全原樣輸出，保留原有逗號與格式，絕不變更符號或改寫）；飲食型態；排泄狀況；留置管路；皮膚完整度；身體水腫評估。]
 
-[病況歷程與交班故事重點（若原始初稿有病況內容才輸出）：融合成一篇通順流暢的連貫故事段落，詳細描述住院起因、重大處置或手術歷程、加護治療進展、目前病況穩定度。段落後方包含 DNR 意願書簽署狀況、送醫方向與入住原因。]
+[病況歷程與交班重點（若原始初稿有病況內容才輸出）：整理成一段客觀、精煉、符合台灣臨床護理師習慣的單一完整交班段落，清楚交代住院起因、重大處置或手術歷程、治療進展與目前病況穩定度，去除英文直譯腔與冗贅用語。段落後方包含 DNR 意願書簽署狀況、送醫方向與入住原因。]
 
 出院診斷：
 1. [診斷一] ([英文縮寫或名稱])。
@@ -3630,7 +3638,7 @@ ${focusHeader}
 【核心優化任務與語句修飾規範】：
 1. 【開頭資訊緊密相連，不留空行】：最上方開頭的「護理焦點：...」、「紀錄日期時間：...」、「住民姓名：...」三行之間【絕對不要有任何空行或間隔】，直接一行接一行緊密相連輸出！
 2. 【其餘大區塊之間空行間隔（雙換行 \n\n）】：其餘各大區塊（基本評估、病況故事、診斷清單、口服藥、回診、結論）之間，必須以一個空行間隔開來，切勿擠成一團。
-3. 【語句通順流暢】：潤飾各段落敘述語意，修正生硬卡頓或生硬拼接的句子，使整體語句更加通順、自然、邏輯緊密且具備長照專業護理口吻。
+3. 【台灣臨床護理紀錄口吻＆去翻譯腔】：潤飾各段落敘述語意，修正英文直譯腔、AI 腔或生硬拼接的句子（避免出現「患者／他／她／呈現出／進行了……的處置／在穩定的狀態下被出院」等翻譯說法），改寫成台灣長照與醫院護理師真實書寫的客觀、精煉、專業口吻，且不得改變任何臨床事實與數據。
 4. 【全形標點符號標準化】：全面修飾並標準化標點符號，使用臨床標準全形標點（，、。；），修正不恰當的頓號與逗號，使文句停頓合理典雅。
 5. 【生命徵象呈現方式完全不異動（嚴格保持未優化之前的模式）】：原始初稿中的生命徵象「Check Vital signs：...」（包含體溫、脈搏、呼吸數值、英文逗號與空格、BP：...mmHg、SpO₂：...% 等），必須【100% 保持未優化之前的原始呈現方式輸出】，絕對不要進行任何格式異動、單位調整、標點替換或擅自改寫為 T/P/R/bpm/次/分！
 6. 【口服藥排版規則】：若初稿或佐證資料有醫院與科別，直接保留其名稱（不加【】符號，如 成大醫院 心臟內科 Bokey 100mg 1顆 PO QD...），標題「口服藥內容：」後換行，直接列出各項藥物並以頓號「、」相隔、各劑型（半顆、2顆、水劑ml、散劑包）與天數標註規則嚴格維持！
@@ -4080,8 +4088,13 @@ ${state.lastRecord}`;
 【嚴禁出現個案姓名與年齡】：
 表單上方已有基本資料欄位，內容中「絕對不要出現住民姓名或年齡」（嚴禁寫「王大明，82歲」等），直接從本次就醫核心歷程開始陳述！
 
-【連貫故事化敘事，一氣呵成不分段】：
-將入院主訴起因、手術或侵入性處置、關鍵治療進展、重要歷程日期（一律以斜線「/」為主，如 115/09/01，嚴禁橫線 -）、出院時病況穩定度、目前殘餘主要功能現況、特殊醫囑與照護限制（限水 1000ml/day、患側保護禁忌、特定擺位等）、感染管制（MRSA 等）、危急紅旗警訊 (Red Flags) 與家屬重要交代，【融合成一篇通順流暢、邏輯緊密的單一完整連貫故事敘事段落】。
+【台灣臨床護理紀錄自然口吻＆去英文直譯腔（極重要）】：
+- 必須改寫成台灣長照／醫院護理師真實書寫的客觀、精煉護理紀錄語氣，嚴禁逐字直譯英文病歷或寫成散文／故事體！
+- 避免「患者／病患／該個案／他／她／被送往／呈現出／進行了……的處置／在穩定的狀態下被出院」等翻譯腔；將英文慣用語自然轉為台灣臨床用語（如「因……入院」、「接受……手術」、「……術後」、「病況改善穩定後出院」、「門診追蹤」、「壓傷」、「鼻胃管」、「導尿管」、「呼吸喘」）。
+- 僅修飾語句流暢度與台灣臨床用語，嚴禁新增、刪減、改寫或推論任何臨床事實、診斷、數值、日期或醫囑。
+
+【連貫臨床敘事，一氣呵成不分段】：
+將入院主訴起因、手術或侵入性處置、關鍵治療進展、重要歷程日期（一律以斜線「/」為主，如 115/09/01，嚴禁橫線 -）、出院時病況穩定度、目前殘餘主要功能現況、特殊醫囑與照護限制（限水 1000ml/day、患側保護禁忌、特定擺位等）、感染管制（MRSA 等）、危急紅旗警訊 (Red Flags) 與家屬重要交代，【整理成一段客觀精煉、通順自然的單一完整臨床護理交班段落】。
 
 【離題防呆機制：內容跳出太遠可斟酌不用帶入】：
 若所提供之檔案圖片或文字內容與住民臨床病況或交班重點差距過大、偏離主題或跳出太遠（例如純為費用收據、生活雜談或無關對話），AI 請發揮臨床審查智慧，【斟酌切勿強行帶入】，conditionNote 請直接回傳空字串 ""，絕對不可硬套無關內容。
@@ -4120,7 +4133,7 @@ ${state.lastRecord}`;
 若所提供之檔案圖片或文字內容完全未記載任何疾病診斷或病史、或內容跳出太遠（例如純為日常生活交代、收費單據或非醫學疾病描述），AI 請發揮臨床審查智慧，【斟酌切勿強行帶入】，diagnosis 請直接回傳空字串 ""，絕對不可強行將無關字句當作診斷帶入。
 
 【疾病／病史整理準則】：
-1. 簡單重點詳細，杜絕客套贅詞。
+1. 簡單重點詳細，杜絕客套贅詞；英文診斷翻譯請一律採用台灣臨床標準繁體中文病名（避免生硬直譯或非台灣慣用語），且不得擅自改變原診斷意義、不確定語氣或嚴重度。
 2. 嚴格禁用中括號 [ 與 ]：輸出結果中「絕對不要出現任何中括號 [ 或 ]」！
 3. 疾病一律使用「1. 2. 3. 4.」數字編號依序標示，並執行【資料來源精準判斷】：
    A. 【資料來源確定只有「出院診斷」時之呈現原則（極重要）】：
@@ -4425,7 +4438,7 @@ ${state.lastRecord}`;
       return record.replace(cleanOutput, manualOutput);
     };
 
-    $('appVersion').textContent='版本日期：115/12/22｜修復 AI 帶入與多重管路／陣列漏填，新增意識、皮膚、進食與 DNR 明確記載自動帶入'; $('appVersion').setAttribute('aria-label','版本日期：115年12月22日，修復 AI 帶入與多重管路／陣列漏填，新增意識、皮膚、進食與 DNR 明確記載自動帶入');
+    $('appVersion').textContent='版本日期：115/12/22｜修復 AI 帶入與多重管路／陣列漏填，新增意識、皮膚、進食與 DNR 帶入，優化台灣臨床護理紀錄口吻'; $('appVersion').setAttribute('aria-label','版本日期：115年12月22日，修復 AI 帶入與多重管路／陣列漏填，新增意識、皮膚、進食與 DNR 帶入，優化台灣臨床護理紀錄口吻');
   </script>
 <script>
     /* === 最新模型偵測與 AI 代入模型即時提示（支援 Dialog Top-Layer，零版面異動） === */
